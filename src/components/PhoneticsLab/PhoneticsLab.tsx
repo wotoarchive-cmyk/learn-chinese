@@ -70,7 +70,7 @@ export function PhoneticsLab() {
   return (
     <div className="min-h-dvh pb-24 md:pb-12">
       <header className="mx-auto max-w-3xl px-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
-        <div className="flex items-end justify-between gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <div>
             <p className="font-han text-sm tracking-[0.3em] text-muted" lang="zh-CN">
               语音实验室

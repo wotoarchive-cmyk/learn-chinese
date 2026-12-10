@@ -43,6 +43,66 @@ export function pickChineseVoice(voices: readonly SpeechSynthesisVoice[]): Speec
   );
 }
 
+/** Dopo quanto, senza `onstart`, si interroga direttamente il motore vocale. */
+export const START_FALLBACK_MS = 1500;
+/** Dopo quanto si rinuncia a un audio che resta in coda senza partire. */
+export const GIVE_UP_MS = 10_000;
+const POLL_MS = 250;
+
+type Listener<E> = ((event: E) => unknown) | null;
+
+/**
+ * Segue una frase dal `speak()` alla fine. `onStart` scatta solo quando la voce
+ * parte davvero; `onDone` alla fine, per errore o per abbandono. Alcuni browser
+ * non emettono `onstart` o `onend`: in quel caso fa fede lo stato di `synth`.
+ * Restituisce una funzione che stacca il tutto senza chiamare più nulla.
+ */
+export function trackUtterance<S, N, R>(
+  synth: { readonly speaking: boolean; readonly pending: boolean },
+  utterance: { onstart: Listener<S>; onend: Listener<N>; onerror: Listener<R> },
+  { onStart, onDone }: { onStart: () => void; onDone: () => void },
+): () => void {
+  let started = false;
+  let closed = false;
+  let waited = START_FALLBACK_MS;
+  let timer: ReturnType<typeof setTimeout>;
+
+  const release = () => {
+    closed = true;
+    clearTimeout(timer);
+    utterance.onstart = utterance.onend = utterance.onerror = null;
+  };
+  const start = () => {
+    if (closed || started) return;
+    started = true;
+    onStart();
+  };
+  const done = () => {
+    if (closed) return;
+    release();
+    onDone();
+  };
+  const check = () => {
+    const idle = !synth.speaking && !synth.pending;
+    if (idle || (!started && waited >= GIVE_UP_MS)) return done();
+    if (synth.speaking && !synth.pending) start();
+    waited += POLL_MS;
+    timer = setTimeout(check, POLL_MS);
+  };
+
+  utterance.onstart = start;
+  utterance.onend = done;
+  utterance.onerror = done;
+  timer = setTimeout(check, START_FALLBACK_MS);
+  return release;
+}
+
+/**
+ * Il motore vocale è uno solo per tutta la pagina: chiudere qui la frase
+ * precedente spegne il suo pulsante anche se appartiene a un altro componente.
+ */
+let finishCurrent: (() => void) | null = null;
+
 export function useSpeech(): SpeechApi {
   const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
   const [status, setStatus] = useState<SpeechStatus>(hasSpeechApi ? 'ready' : 'unsupported');
@@ -63,30 +123,40 @@ export function useSpeech(): SpeechApi {
     synth.addEventListener('voiceschanged', update);
     return () => {
       synth.removeEventListener('voiceschanged', update);
+      finishCurrent?.();
       synth.cancel();
     };
   }, []);
 
   const stop = useCallback(() => {
     if (!hasSpeechApi) return;
+    finishCurrent?.();
     window.speechSynthesis.cancel();
-    setSpeakingKey(null);
   }, []);
 
   const speak = useCallback(
     (text: string, rate: SpeechRate, key?: string) => {
       if (!hasSpeechApi || !text.trim()) return;
       const synth = window.speechSynthesis;
+      finishCurrent?.();
       synth.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'zh-CN';
       u.rate = rate;
       if (voice) u.voice = voice;
       const k = key ?? `${text}@${rate}`;
-      const clear = () => setSpeakingKey((cur) => (cur === k ? null : cur));
-      u.onend = clear;
-      u.onerror = clear;
-      setSpeakingKey(k);
+      const clear = () => {
+        finishCurrent = null;
+        setSpeakingKey((cur) => (cur === k ? null : cur));
+      };
+      const release = trackUtterance(synth, u, {
+        onStart: () => setSpeakingKey(k),
+        onDone: clear,
+      });
+      finishCurrent = () => {
+        release();
+        clear();
+      };
       synth.speak(u);
     },
     [voice],

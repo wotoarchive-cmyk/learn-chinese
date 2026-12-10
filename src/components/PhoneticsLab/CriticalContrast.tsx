@@ -47,7 +47,7 @@ const ASPIRATION_IDS = ['ini-b', 'ini-d', 'ini-g', 'ini-z', 'ini-zh', 'ini-j'] a
 const APICAL: { hanzi: string; numeric: string; noteIt: string }[] = [
   { hanzi: '四', numeric: 'si4', noteIt: 'vocale apicale dentale' },
   { hanzi: '是', numeric: 'shi4', noteIt: 'vocale apicale retroflessa' },
-  { hanzi: '戏', numeric: 'xi4', noteIt: 'vera i' },
+  { hanzi: '戏', numeric: 'xi4', noteIt: 'i come in italiano' },
 ];
 
 function ipaOf(numeric: string): string {
@@ -123,11 +123,11 @@ export function CriticalContrast({ speech, rate }: { speech: SpeechApi; rate: Sp
       </header>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[20rem] border-separate border-spacing-1.5 text-center">
+        <table className="w-full table-fixed border-separate border-spacing-1 text-center sm:border-spacing-1.5">
           <caption className="sr-only">Affricate e fricative per luogo di articolazione</caption>
           <thead>
             <tr>
-              <td />
+              <td className="w-16 sm:w-24" />
               {COLUMNS.map((c, ci) => (
                 <th key={c.place} scope="col" className="align-bottom font-normal">
                   <button
@@ -136,8 +136,8 @@ export function CriticalContrast({ speech, rate }: { speech: SpeechApi; rate: Sp
                     className="w-full rounded-md px-1 py-1 text-ink hover:bg-accent-soft"
                     aria-label={`Ascolta la colonna ${PLACE_IT[c.place]}`}
                   >
-                    <span className="block text-sm font-bold">{PLACE_IT[c.place]}</span>
-                    <span className="block text-xs text-muted">{c.hintIt}</span>
+                    <span className="block hyphens-auto break-words text-xs font-bold sm:text-sm">{PLACE_IT[c.place]}</span>
+                    <span className="block text-[0.7rem] leading-tight text-muted sm:text-xs">{c.hintIt}</span>
                   </button>
                 </th>
               ))}
@@ -146,7 +146,7 @@ export function CriticalContrast({ speech, rate }: { speech: SpeechApi; rate: Sp
           <tbody>
             {ROWS.map((row) => (
               <tr key={row.labelIt}>
-                <th scope="row" className="w-16 text-left align-middle font-normal">
+                <th scope="row" className="text-left align-middle font-normal">
                   <button
                     type="button"
                     onClick={() => playSeries(row.cells.map((c) => c.hanzi))}
@@ -229,8 +229,8 @@ export function CriticalContrast({ speech, rate }: { speech: SpeechApi; rate: Sp
       <div className="space-y-3">
         <h3 className="font-ipa text-xl font-bold text-ink">Tre “i” diverse</h3>
         <p className="max-w-prose text-muted">
-          Il pinyin scrive <b>i</b> anche dove non c’è nessuna i: dopo z, c, s e dopo zh, ch, sh, r la lingua resta
-          nella posizione della consonante.
+          La stessa lettera <b>i</b> del pinyin indica tre suoni. Dopo z, c, s e dopo zh, ch, sh, r la lingua resta
+          nella posizione della consonante; negli altri casi è la i italiana.
         </p>
         <ul className="grid grid-cols-3 gap-2">
           {APICAL.map((a) => {

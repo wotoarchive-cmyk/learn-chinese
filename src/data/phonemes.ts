@@ -19,7 +19,7 @@ export const initialPhonemes: InitialPhoneme[] = [
     articulationManner: 'plosive',
     aspirated: false,
     tonguePositionIt:
-      'Labbra unite che si aprono senza alcuno sbuffo d’aria e senza vibrazione delle corde vocali: è identica alla "p" italiana di "pane" (NON alla "b" sonora di "banca"). Lingua a riposo.',
+      'Si uniscono le labbra e si aprono senza sbuffo d’aria e senza far vibrare le corde vocali. Il suono corrisponde alla "p" italiana di "pane": la "b" italiana di "banca" è invece sonora, cioè accompagnata dalla voce. La lingua resta a riposo.',
     minimalPairContrast: [
       {
         contrastWithId: 'ini-p',
@@ -52,7 +52,7 @@ export const initialPhonemes: InitialPhoneme[] = [
           { hanzi: '逼', pinyin: 'bī', ipa: '/pi˥/', glossIt: 'forzare' },
         ],
         noteIt:
-          'In affari a Shenzhen confondere "pī" (lotto di merce) con "bī" cambia completamente il senso della frase.',
+          'Il soffio distingue parole diverse: "pī" (lotto di merce, frequente nelle trattative a Shenzhen) e "bī" (forzare) si riconoscono solo da quello.',
       },
     ],
   },
@@ -109,7 +109,7 @@ export const initialPhonemes: InitialPhoneme[] = [
     articulationManner: 'plosive',
     aspirated: false,
     tonguePositionIt:
-      'Punta della lingua contro gli alveoli superiori (appena dietro gli incisivi), sorda e SENZA aspirazione: suona come la "t" italiana di "tavolo", non come la "d" sonora italiana.',
+      'La punta della lingua tocca gli alveoli superiori, appena dietro gli incisivi. Si rilascia senza voce e senza soffio: il suono è quello della "t" italiana di "tavolo". La "d" italiana è diversa perché fa vibrare le corde vocali.',
     minimalPairContrast: [
       {
         contrastWithId: 'ini-t',
@@ -119,7 +119,7 @@ export const initialPhonemes: InitialPhoneme[] = [
           { hanzi: '摊', pinyin: 'tān', ipa: '/tʰan˥/', glossIt: 'bancarella' },
         ],
         noteIt:
-          'Non far vibrare la gola: "d" in Pinyin è una "t" italiana secca e pulita.',
+          'Appoggia due dita sulla gola: non dovresti sentire vibrazione prima della vocale. La "d" del pinyin si pronuncia come una "t" italiana.',
       },
     ],
   },
@@ -197,7 +197,7 @@ export const initialPhonemes: InitialPhoneme[] = [
     articulationManner: 'plosive',
     aspirated: false,
     tonguePositionIt:
-      'Dorso posteriore della lingua contro il velo palatino (palato molle), sorda e non aspirata: equivale alla "c" dura italiana di "cane", NON alla "g" sonora di "gatto".',
+      'La parte posteriore della lingua tocca il palato molle, senza voce e senza soffio: corrisponde alla "c" dura italiana di "cane". La "g" di "gatto" è invece sonora.',
     minimalPairContrast: [
       {
         contrastWithId: 'ini-k',
@@ -239,7 +239,7 @@ export const initialPhonemes: InitialPhoneme[] = [
     articulationManner: 'fricative',
     aspirated: false,
     tonguePositionIt:
-      'Dorso della lingua avvicinato al palato molle creando una frizione ruvida in fondo alla bocca (/x/), simile alla "j" spagnola morbida o al "ch" tedesco di "Bach" (più forte dell’h inglese).',
+      'La parte posteriore della lingua si avvicina al palato molle senza toccarlo e l’aria passa con un fruscio (/x/), simile al "ch" tedesco di "Bach" o alla "j" spagnola. È più marcato dell’h inglese.',
     minimalPairContrast: [
       {
         contrastWithId: 'ini-k',
@@ -260,7 +260,7 @@ export const initialPhonemes: InitialPhoneme[] = [
     articulationManner: 'affricate',
     aspirated: false,
     tonguePositionIt:
-      'PUNTA DELLA LINGUA INCOLLATA DIETRO GLI INCISIVI INFERIORI, mentre la lamina/dorso anteriore sale a toccare il palato duro; labbra distese a sorriso, SENZA aspirazione. Più avanzata e sottile della "c" italiana di "ciao".',
+      'La punta della lingua si appoggia dietro gli incisivi inferiori, mentre la parte anteriore del dorso sale a toccare il palato duro; labbra distese come in un sorriso, senza soffio. Il punto di contatto è più avanzato che nella "c" italiana di "ciao", e il suono risulta più sottile.',
     minimalPairContrast: [
       {
         contrastWithId: 'ini-q',
@@ -270,7 +270,7 @@ export const initialPhonemes: InitialPhoneme[] = [
           { hanzi: '七', pinyin: 'qī', ipa: '/tɕʰi˥/', glossIt: 'sette' },
         ],
         noteIt:
-          'Trucco chiave per italofoni: ancorare la punta della lingua contro i denti INFERIORI impedisce di scivolare verso la retroflessa "zh".',
+          'Un appoggio utile: tenere la punta della lingua contro i denti inferiori aiuta a non scivolare verso "zh", che si articola con la punta sollevata.',
       },
       {
         contrastWithId: 'ini-zh',
@@ -291,7 +291,7 @@ export const initialPhonemes: InitialPhoneme[] = [
     articulationManner: 'affricate',
     aspirated: true,
     tonguePositionIt:
-      'Stessa identica postura di "j" (punta della lingua ancorata dietro gli incisivi inferiori, dorso contro il palato duro, labbra distese), ma con un FORTE soffio d’aria all’apertura (/tɕʰ/).',
+      'La posizione è la stessa di "j" (punta dietro gli incisivi inferiori, dorso contro il palato duro, labbra distese), ma all’apertura esce un soffio d’aria ben udibile (/tɕʰ/).',
     minimalPairContrast: [
       {
         contrastWithId: 'ini-j',
@@ -309,7 +309,7 @@ export const initialPhonemes: InitialPhoneme[] = [
           { hanzi: '船', pinyin: 'chuán', ipa: '/ʈʂʰwan˧˥/', glossIt: 'nave (shipping)' },
         ],
         noteIt:
-          'Mai leggere "q" come la "qu" italiana di "quadro"! "q" è sempre palatale sibilante aspirata (/tɕʰ/).',
+          'La lettera "q" del pinyin non ha il suono della "qu" italiana di "quadro": non c’è nessuna "k". È un’affricata alveolo-palatale con soffio (/tɕʰ/), vicina a una "ci" molto avanzata.',
       },
     ],
   },
@@ -345,7 +345,7 @@ export const initialPhonemes: InitialPhoneme[] = [
     articulationManner: 'affricate',
     aspirated: false,
     tonguePositionIt:
-      'Solleva e arretra la PUNTA della lingua verso la cresta post-alveolare (dietro la gengiva superiore, senza arricciarla all’eccesso), sorda e SENZA aspirazione (/ʈʂ/). Suono compatto e scuro.',
+      'Si solleva la punta della lingua e la si porta un po’ indietro, subito dietro la cresta gengivale, senza arricciarla troppo. Nessuna voce e nessun soffio (/ʈʂ/): il suono è compatto e scuro.',
     minimalPairContrast: [
       {
         contrastWithId: 'ini-ch',
@@ -363,7 +363,7 @@ export const initialPhonemes: InitialPhoneme[] = [
           { hanzi: '组', pinyin: 'zǔ', ipa: '/tsu˨˩˦/', glossIt: 'assemblare / gruppo' },
         ],
         noteIt:
-          'A Shenzhen molti nativi cantonesi pronunciano "zh-" quasi come "z-": tu impara il contrasto standard, ma aspettati la neutralizzazione nei mercati.',
+          'A Shenzhen diversi parlanti di madrelingua cantonese pronunciano "zh-" in modo simile a "z-". Conviene imparare il contrasto standard e sapere che nei mercati potresti non sentirlo.',
       },
     ],
   },
@@ -415,7 +415,7 @@ export const initialPhonemes: InitialPhoneme[] = [
           { hanzi: '四', pinyin: 'sì', ipa: '/sɿ˥˩/', glossIt: 'quattro' },
         ],
         noteIt:
-          'Contrasto vitale per prezzi e quantità (10 vs 4, 14 vs 40): in "shí" la punta della lingua sale indietro, in "sì" resta contro i denti.',
+          'Questo contrasto torna spesso in prezzi e quantità (10 e 4, 14 e 40): in "shí" la punta della lingua sale e arretra, in "sì" resta vicino ai denti.',
       },
       {
         contrastWithId: 'ini-x',
@@ -436,7 +436,7 @@ export const initialPhonemes: InitialPhoneme[] = [
     articulationManner: 'approximant',
     aspirated: false,
     tonguePositionIt:
-      'Approssimante retroflessa sonora (/ɻ/, talvolta con leggera frizione [ʐ]): solleva la punta della lingua all’indietro come per "sh", senza mai farla vibrare! Simile alla "r" americana di "red", mai arrotata come in italiano.',
+      'Approssimante retroflessa sonora (/ɻ/, talvolta con una leggera frizione [ʐ]): la punta della lingua si solleva all’indietro come per "sh" e resta ferma, senza vibrare come nella "r" italiana. È simile alla "r" americana di "red".',
     minimalPairContrast: [
       {
         contrastWithId: 'ini-sh',
@@ -457,7 +457,7 @@ export const initialPhonemes: InitialPhoneme[] = [
     articulationManner: 'affricate',
     aspirated: false,
     tonguePositionIt:
-      'Punta della lingua contro il retro degli incisivi superiori, sorda e SENZA aspirazione (/ts/), come la "z" sorda di "zio" o "pizza" (NON sonora come "zero").',
+      'La punta della lingua tocca il retro degli incisivi superiori, senza voce e senza soffio (/ts/): è la "z" sorda di "zio" o "pizza". La "z" di "zero", nella pronuncia standard, è invece sonora.',
     minimalPairContrast: [
       {
         contrastWithId: 'ini-c',
@@ -486,7 +486,7 @@ export const initialPhonemes: InitialPhoneme[] = [
     articulationManner: 'affricate',
     aspirated: true,
     tonguePositionIt:
-      'Affricata dentale sorda FORTEMENTE aspirata (/tsʰ/): pronuncia la "z" sorda di "pizza" seguita immediatamente da un netto soffio d’aria. Mai leggerla come "c" di "casa" o "ciao"!',
+      'Affricata dentale sorda con soffio (/tsʰ/): parte come la "z" di "pizza" ed è seguita subito da un soffio d’aria ben udibile. La lettera "c" del pinyin non ha il suono di "casa" né di "ciao".',
     minimalPairContrast: [
       {
         contrastWithId: 'ini-z',
@@ -496,7 +496,7 @@ export const initialPhonemes: InitialPhoneme[] = [
           { hanzi: '在', pinyin: 'zài', ipa: '/tsai̯˥˩/', glossIt: 'trovarsi a / essere in' },
         ],
         noteIt:
-          'Errore classico al ristorante: pronunciare "cài" senza aspirazione lo trasforma in "zài".',
+          'Al ristorante il soffio fa la differenza: "cài" (piatto, verdura) detto senza soffio si sente come "zài".',
       },
     ],
   },
@@ -509,7 +509,7 @@ export const initialPhonemes: InitialPhoneme[] = [
     articulationManner: 'fricative',
     aspirated: false,
     tonguePositionIt:
-      'Punta della lingua vicina agli incisivi superiori, sempre sorda (/s/) come la "s" di "sole" (mai sonora come la "s" di "rosa").',
+      'La punta della lingua è vicina agli incisivi superiori e le corde vocali non vibrano (/s/): è la "s" di "sole", diversa dalla "s" sonora di "rosa".',
     minimalPairContrast: [
       {
         contrastWithId: 'ini-sh',
@@ -559,7 +559,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'monophthong',
     medial: null,
     tonguePositionIt:
-      'Vocale apicale dentale (/ɿ/, IPA stretta [ɹ̩]): NON è la "i" italiana! Mantieni la lingua esattamente nella posizione di z/c/s e fai semplicemente vibrare le corde vocali prolungando un ronzio sonoro.',
+      'Vocale apicale dentale (/ɿ/, IPA stretta [ɹ̩]). Qui la "i" del pinyin indica un suono diverso dalla "i" italiana: per la "i" il dorso della lingua si alza verso il palato, mentre in questo caso la lingua resta dove si trovava per z, c, s, con la punta vicino ai denti. Si aggiunge solo la voce, come un ronzio che prolunga la consonante.',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-apical-retroflex',
@@ -590,7 +590,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'monophthong',
     medial: null,
     tonguePositionIt:
-      'Vocale apicale retroflessa (/ʅ/, IPA stretta [ɻ̩]): dopo zh/ch/sh/r NON abbassare la lingua per fare una "i", ma tienila sollevata nel punto retroflesso facendo vibrare la voce.',
+      'Vocale apicale retroflessa (/ʅ/, IPA stretta [ɻ̩]). Dopo zh, ch, sh, r la "i" del pinyin non è la "i" italiana: la punta della lingua resta sollevata e arretrata, nella posizione della consonante, e si aggiunge la voce.',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-apical-dental',
@@ -674,7 +674,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'monophthong',
     medial: null,
     tonguePositionIt:
-      'ATTENZIONE per italofoni: NON è la "e" di "bene"! Sposta la lingua indietro come per dire una "o" chiusa, ma distendi le labbra SENZA arrotondarle (/ɤ/, spesso con leggero attacco [ɰɤ]).',
+      'Vocale posteriore non arrotondata (/ɤ/, spesso con un leggero attacco [ɰɤ]), diversa dalla "e" italiana di "bene": la lingua è arretrata come per una "o" chiusa, ma le labbra restano distese.',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-o',
@@ -684,7 +684,7 @@ export const finalPhonemes: FinalPhoneme[] = [
           { hanzi: '货', pinyin: 'huò', ipa: '/xwo˥˩/', glossIt: 'merce' },
         ],
         noteIt:
-          'Prova davanti allo specchio: pronuncia "o" e tira indietro gli angoli della bocca senza muovere la lingua: otterrai /ɤ/.',
+          'Per trovarla davanti allo specchio: pronuncia "o", poi apri gli angoli della bocca senza muovere la lingua. Il suono che ottieni è vicino a /ɤ/.',
       },
     ],
   },
@@ -760,7 +760,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'monophthong',
     medial: null,
     tonguePositionIt:
-      'Vocale anteriore alta arrotondata (/y/): tieni la lingua ferma sulla "i" italiana e arrotonda le labbra a boccuccia come per dire "u" (come la "u" francese di "lune" o lombarda). Nota: dopo j, q, x, y i due puntini si omettono nella scrittura Pinyin (ju, qu, xu, yu = /y/)!',
+      'Vocale anteriore alta arrotondata (/y/): tieni la lingua nella posizione della "i" italiana e arrotonda le labbra come per "u". È la "u" francese di "lune", presente anche in lombardo. Dopo j, q, x, y il pinyin la scrive senza i due puntini (ju, qu, xu, yu).',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-u',
@@ -770,7 +770,7 @@ export const finalPhonemes: FinalPhoneme[] = [
           { hanzi: '努', pinyin: 'nǔ', ipa: '/nu˨˩˦/', glossIt: 'sforzarsi' },
         ],
         noteIt:
-          'Ricorda la regola ortografica Pinyin: "qu" è SEMPRE /tɕʰy/, mai /kʰu/!',
+          'Nella grafia "qu" la "u" vale "ü": si legge /tɕʰy/, con le labbra arrotondate e la lingua avanti.',
       },
     ],
   },
@@ -888,7 +888,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'diphthong',
     medial: 'i',
     tonguePositionIt:
-      'Mediale /j/ seguita da una "è" aperta (/ɛ/), come nell’italiano "ieri" o "piede" (scritta "ye" senza iniziale). NON usare la /ɤ/ posteriore!',
+      'Mediale /j/ seguita da una "è" aperta (/ɛ/), come nell’italiano "ieri" o "piede" (scritta "ye" senza iniziale). Qui la "e" del pinyin è anteriore, a differenza della /ɤ/ che ha da sola.',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-ve',
@@ -930,7 +930,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'triphthong',
     medial: 'i',
     tonguePositionIt:
-      'TRAPPOLA ORTOGRAFICA PINYIN: scritta "iu", ma fonologicamente è /jou̯/ (c’è una "o" nascosta in mezzo!). Nei toni 3° e 4° (es. liù, jiǔ) la [o] centrale si sente nettamente ("liòu", "jiǒu").',
+      'Il pinyin scrive "iu", ma il suono è /jou̯/: tra le due vocali c’è una "o". Si sente soprattutto nel 3° e 4° tono (es. jiǔ, liù: "jiǒu", "liòu").',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-iao',
@@ -940,7 +940,7 @@ export const finalPhonemes: FinalPhoneme[] = [
           { hanzi: '鸟', pinyin: 'niǎo', ipa: '/njɑu̯˨˩˦/', glossIt: 'uccello' },
         ],
         noteIt:
-          'Non pronunciare "niú" come l’italiano "più": inserisci una piccola "o" chiusa -> [njou̯].',
+          'Rispetto all’italiano "più", in "niú" c’è una breve "o" chiusa prima della "u" finale: [njou̯].',
       },
     ],
   },
@@ -1016,7 +1016,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'triphthong',
     medial: 'u',
     tonguePositionIt:
-      'TRAPPOLA ORTOGRAFICA PINYIN: scritta "ui", ma fonologicamente è /wei̯/ (c’è una "e" in mezzo!). Pronuncia "guì" (costoso) o "shuǐ" (acqua) facendo sentire [kwei̯] e [ʂwei̯], non "gui" / "sciuì".',
+      'Il pinyin scrive "ui", ma il suono è /wei̯/: in mezzo c’è una "e". In "guì" (costoso) e "shuǐ" (acqua) si sente [kwei̯] e [ʂwei̯].',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-uai',
@@ -1125,7 +1125,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'nasal-coda-n',
     medial: 'i',
     tonguePositionIt:
-      'REGOLA D’ORO PER ITALOFONI: scritta "-ian", ma la "a" tra /j/ e /n/ si innalza in una "è" aperta (/jɛn/)! "diàn" (elettricità), "miàn" (spaghetti), "piàn" (chip) suonano come "dièn", "mièn", "pʰièn" (come "yen" giapponese).',
+      'Il pinyin scrive "-ian", ma tra /j/ e /n/ la vocale si alza fino a una "è" aperta (/jɛn/): "diàn" (elettricità), "miàn" (spaghetti) e "piàn" (chip) suonano quasi "dièn", "mièn", "pièn", come lo "yen" giapponese.',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-iang',
@@ -1135,7 +1135,7 @@ export const finalPhonemes: FinalPhoneme[] = [
           { hanzi: '酱', pinyin: 'jiàng', ipa: '/tɕjɑŋ˥˩/', glossIt: 'salsa' },
         ],
         noteIt:
-          'Se pronunci "miàn" con una "a" italiana piena, molti madrelingua capiranno "-iang" invece di "-ian"!',
+          'La vocale chiusa aiuta chi ascolta: con una "a" italiana piena, "miàn" può essere inteso come "miàng", cioè con la finale "-iang".',
       },
     ],
   },
@@ -1148,7 +1148,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'nasal-coda-n',
     medial: 'u',
     tonguePositionIt:
-      'Mediale arrotondata /w/ + vocale /a/ chiara + chiusura alveolare /n/ (es. "chuán" in "chuángǎnqì", sensore). ATTENZIONE: dopo j, q, x, y la grafia "uan" rappresenta in realtà "üan" (/ɥɛn/)!',
+      'Mediale arrotondata /w/, vocale /a/ chiara e chiusura alveolare /n/ (es. "chuán" in "chuángǎnqì", sensore). Dopo j, q, x, y la stessa grafia "uan" si legge invece "üan" (/ɥɛn/).',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-uang',
@@ -1169,7 +1169,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'nasal-coda-n',
     medial: 'u',
     tonguePositionIt:
-      'TRAPPOLA ORTOGRAFICA PINYIN: scritta "-un" dopo consonante (es. "zūn", "kūn"), ma contiene una schwa centrale /wən/ (come la forma piena "wen"). Dopo j, q, x, y invece "un" vale "ün" (/yn/)!',
+      'Dopo consonante il pinyin scrive "-un" (es. "zūn", "kūn"), ma in mezzo c’è una vocale centrale: /wən/, come nella forma piena "wen". Dopo j, q, x, y la grafia "un" si legge invece "ün" (/yn/).',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-vn',
@@ -1211,7 +1211,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'nasal-coda-n',
     medial: 'ü',
     tonguePositionIt:
-      'Mediale arrotondata /ɥ/ (come "ü") + vocale anteriore medio-aperta /ɛ/ ("è") + chiusura alveolare /n/! Scritta "juan, quan, xuan, yuan": "yuán" (元, RMB) si pronuncia /ɥɛn˧˥/ ("üèn"), NON "iuàn"!',
+      'Mediale arrotondata /ɥ/ (come "ü"), vocale "è" (/ɛ/) e chiusura alveolare /n/. Si scrive "juan, quan, xuan, yuan": "yuán" (元, la valuta) si pronuncia /ɥɛn˧˥/, circa "üèn", con le labbra arrotondate solo all’inizio.',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-uan',
@@ -1232,7 +1232,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'nasal-coda-ng',
     medial: null,
     tonguePositionIt:
-      'Vocale /ɑ/ ampia e arretrata (bocca aperta in verticale, lingua indietro) chiusa dal dorso posteriore della lingua contro il palato molle (/ŋ/, come "-ng" inglese di "song"), SENZA mai pronunciare una [g] esplosiva finale!',
+      'Vocale /ɑ/ ampia e arretrata (bocca aperta in verticale, lingua indietro), chiusa dal dorso della lingua contro il palato molle (/ŋ/, come in inglese "song"). Il suono finisce nel naso, senza aggiungere una "g".',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-an',
@@ -1284,7 +1284,7 @@ export const finalPhonemes: FinalPhoneme[] = [
           { hanzi: '印', pinyin: 'yìn', ipa: '/in˥˩/', glossIt: 'stampare (logo / serigrafia)' },
         ],
         noteIt:
-          'Coppia minima pura a Shenzhen: 硬 yìng (/iŋ˥˩/, hardware) ha chiusura velare col dorso della lingua; 印 yìn (/in˥˩/, stampare il logo) chiude con la punta sugli alveoli.',
+          'Un esempio utile a Shenzhen: 硬 yìng (duro, come in 硬件 yìngjiàn, hardware) si chiude con il dorso della lingua; 印 yìn (stampare, per esempio un logo) si chiude con la punta sugli alveoli.',
       },
     ],
   },
@@ -1297,7 +1297,7 @@ export const finalPhonemes: FinalPhoneme[] = [
     articulationManner: 'nasal-coda-ng',
     medial: null,
     tonguePositionIt:
-      'Vocale posteriore alta-media arrotondata /ʊ/ (tra "o" chiusa e "u") seguita dalla nasale velare /ŋ/: è più chiusa della "o" italiana!',
+      'Vocale posteriore arrotondata /ʊ/, a metà tra "o" chiusa e "u", seguita dalla nasale velare /ŋ/. È più chiusa della "o" italiana.',
     minimalPairContrast: [
       {
         contrastWithId: 'fin-eng',
