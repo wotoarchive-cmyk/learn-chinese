@@ -1,0 +1,205 @@
+@import 'tailwindcss';
+
+/*
+ * Shuǐmò 水墨: carta di riso, inchiostro, pietra, cinabro.
+ * I nomi dei token sono condivisi da tutta l'app (utility Tailwind comprese).
+ * - accent / seal: cinabro, per sigilli di dominio e stati attivi.
+ * - tone-1..5: colori informativi dei toni; il diacritico resta il segnale principale.
+ */
+:root {
+  --paper: #faf8f5;
+  --surface: #ffffff;
+  --ink: #18181b;
+  --muted: #6b6b73;
+  --line: #e5e2dc;
+  --accent: #c83e37;
+  --accent-soft: #f6e5e2;
+  --seal: #c83e37;
+  --tone-1: #b8372f;
+  --tone-2: #a8520a;
+  --tone-3: #2e6f40;
+  --tone-4: #25528f;
+  --tone-5: #6b6b73;
+  /* Feedback "risposta corretta" negli esercizi (l'errore usa --accent). */
+  --ok: #2e6f40;
+
+  --sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --phonetic: 'Charis SIL', 'Doulos SIL', 'Gentium Plus', 'Times New Roman', serif;
+  --hanzi: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+
+  --nav-height: calc(4rem + env(safe-area-inset-bottom));
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-seal: var(--seal);
+  --color-tone-1: var(--tone-1);
+  --color-tone-2: var(--tone-2);
+  --color-tone-3: var(--tone-3);
+  --color-tone-4: var(--tone-4);
+  --color-tone-5: var(--tone-5);
+  --color-ok: var(--ok);
+  --font-ui: var(--sans);
+  --font-ipa: var(--phonetic);
+  --font-han: var(--hanzi);
+  --font-serif: var(--hanzi);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Guscio dell'app: barra in basso su mobile, sidebar da 48rem ---------- */
+
+.app-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 30;
+  display: flex;
+  height: var(--nav-height);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.app-brand {
+  display: none;
+}
+.app-nav a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+.app-nav a svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.app-nav a[aria-current='page'] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.app-main {
+  min-width: 0;
+  padding-bottom: var(--nav-height);
+}
+.app-page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: max(1.25rem, env(safe-area-inset-top)) 1rem 3rem;
+}
+
+/*
+ * Il Laboratorio ha una sua barra in basso: nel guscio si sovrapporrebbe a
+ * quella dell'app, quindi su mobile mostriamo le sue schede sotto il titolo.
+ */
+@media (max-width: 47.99rem) {
+  .app-lab header nav[role='tablist'] {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .app-lab nav[role='tablist'].fixed {
+    display: none;
+  }
+}
+.app-loading {
+  padding: 3rem 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+.app-lab > div {
+  min-height: 0;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 48rem) {
+  .app {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+  .app-nav {
+    position: sticky;
+    inset: 0 auto auto 0;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100dvh;
+    padding: 2rem 1rem;
+    border-top: 0;
+    border-right: 1px solid var(--line);
+  }
+  .app-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 2rem;
+    font-weight: 700;
+  }
+  .app-brand span {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 4px;
+    background: var(--seal);
+    color: var(--paper);
+    font-family: var(--hanzi);
+    font-size: 1.5rem;
+  }
+  .app-nav a {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    font-size: 0.95rem;
+  }
+  .app-nav a:hover {
+    color: var(--ink);
+  }
+  .app-nav a[aria-current='page'] {
+    color: var(--accent);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .app-main {
+    padding-bottom: 0;
+  }
+  .app-page {
+    padding: 3rem 2rem 4rem;
+  }
+}

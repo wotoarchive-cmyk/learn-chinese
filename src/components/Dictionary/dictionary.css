@@ -1,0 +1,511 @@
+/* Dizionario. I colori vengono dai token definiti in src/index.css. */
+
+.dictionary h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.dictionary button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dictionary h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Ricerca: una riga d'inchiostro, non una scatola. */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 2px solid var(--ink);
+  padding: 0.25rem 0;
+}
+.search:focus-within {
+  border-color: var(--accent);
+}
+.search > svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  color: var(--muted);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0.65rem 0;
+  font: inherit;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+.search-clear {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+}
+
+.try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.try button {
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.filters button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  font-size: 0.9rem;
+}
+.filters button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.filter-seal {
+  font-family: var(--hanzi);
+  font-weight: 500;
+  color: var(--accent);
+}
+.filters button[aria-pressed='true'] .filter-seal {
+  color: inherit;
+}
+
+.radical-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.radical-toggle,
+.radical-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 0.9rem;
+}
+.radical-toggle svg,
+.radical-active svg {
+  width: 1rem;
+  height: 1rem;
+}
+.radical-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.radical-bar .radical-active {
+  padding: 0 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+}
+.radicals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1px;
+  max-height: 18rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 1px;
+  list-style: none;
+  background: var(--line);
+}
+.radicals li {
+  background: var(--paper);
+}
+.radicals button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.radicals button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.radical-glyph {
+  font-family: var(--hanzi);
+  font-weight: 500;
+  font-size: 1.4rem;
+}
+.radical-meaning {
+  flex: 1;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+.radical-count {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.result-count {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.entry {
+  border-bottom: 1px solid var(--line);
+}
+.entry-open {
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.entry-row {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, auto) 1fr auto;
+  align-items: start;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.25rem 0.75rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.entry-row:hover .entry-hanzi {
+  color: var(--accent);
+}
+.entry-hanzi {
+  max-width: 8.5rem;
+  font-family: var(--hanzi);
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.entry-body {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.entry-sound {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  font-size: 1.1rem;
+}
+.entry-en {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.dictionary .seal {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--paper);
+  font-family: var(--hanzi);
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.dictionary .ipa {
+  font-family: var(--phonetic);
+  font-size: 0.9em;
+  color: var(--muted);
+}
+.dictionary .syllables {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: 0.1em;
+}
+
+.detail {
+  display: grid;
+  gap: 2rem;
+  padding: 0.5rem 1rem 2rem;
+}
+.detail p {
+  margin: 0;
+}
+.detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+.grid-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+/* 米字格: la griglia su cui si impara a scrivere. È la firma del dizionario. */
+.rice-grid {
+  --line: color-mix(in srgb, var(--accent) 28%, transparent);
+  display: grid;
+  place-items: center;
+  width: clamp(5.5rem, 24vw, 8rem);
+  aspect-ratio: 1;
+  border: 1.5px solid var(--accent);
+  background:
+    linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat,
+    linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat,
+    linear-gradient(to top right, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px));
+  font-family: var(--hanzi);
+  font-weight: 500;
+  font-size: clamp(3.9rem, 17vw, 5.75rem);
+  line-height: 1;
+}
+
+.detail-sound {
+  display: grid;
+  flex: 1 1 11rem;
+  gap: 0.35rem;
+}
+.detail .detail-pinyin {
+  font-size: 1.75rem;
+}
+.hint,
+.detail-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.hint {
+  max-width: 22rem;
+}
+.detail-meta code {
+  font-family: var(--phonetic);
+  color: var(--ink);
+}
+
+.audio {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.audio-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--muted);
+}
+.dictionary .audio-rate {
+  min-width: 3.25rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  font-size: 0.85rem;
+}
+.dictionary .audio-rate:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.dictionary .audio-rate[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+.dictionary .audio-rate:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.parts,
+.examples {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.part {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.part-char {
+  font-family: var(--hanzi);
+  font-weight: 500;
+  font-size: 2.75rem;
+  line-height: 1.1;
+}
+.part-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0.5rem 0;
+}
+.part-facts dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.part-facts dd {
+  margin: 0;
+}
+.dictionary .radical-link {
+  min-width: 2rem;
+  min-height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: none;
+  font-family: var(--hanzi);
+  font-weight: 500;
+}
+.dictionary .radical-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.part-note,
+.usage {
+  max-width: 62ch;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.section-head h3 {
+  margin: 0;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 2.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+.switch input + span {
+  width: 2.25rem;
+  height: 1.25rem;
+  border-radius: 99px;
+  background:
+    radial-gradient(circle at 0.625rem 50%, var(--paper) 0.42rem, transparent 0.46rem),
+    var(--muted);
+}
+.switch input:checked + span {
+  background:
+    radial-gradient(circle at 1.625rem 50%, var(--paper) 0.42rem, transparent 0.46rem),
+    var(--accent);
+}
+.switch input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.examples li {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.detail .example-zh {
+  font-family: var(--hanzi);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+.dictionary .reveal {
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px dashed var(--muted);
+  border-radius: 4px;
+  background: none;
+  font-size: 0.85rem;
+}
+
+.empty {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.empty button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: none;
+}
+
+@media (min-width: 48rem) {
+  .entry-hanzi {
+    min-width: 7rem;
+    font-size: 2.5rem;
+  }
+  .detail {
+    padding: 0.5rem 1.75rem 2.5rem;
+  }
+}
+
+/* Pinyin e IPA in Charis SIL: copre tutti i diacritici (ǎ, ǚ) e i simboli IPA. */
+.dictionary [lang='zh-Latn-pinyin'] {
+  font-family: var(--phonetic);
+}
+.dictionary .tone-1 { color: var(--tone-1); }
+.dictionary .tone-2 { color: var(--tone-2); }
+.dictionary .tone-3 { color: var(--tone-3); }
+.dictionary .tone-4 { color: var(--tone-4); }
+.dictionary .tone-5 { color: var(--tone-5); }
