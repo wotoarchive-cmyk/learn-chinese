@@ -1,9 +1,10 @@
 /**
- * Ricerca stile Jisho: hanzi, Pinyin (con toni, senza toni, numerico),
+ * Ricerca stile Jisho: hanzi, radicale, Pinyin (con toni, senza toni, numerico),
  * significato in italiano o inglese. Più alto il punteggio, più è pertinente.
  */
 import type { LexicalItem } from '../../types/curriculum';
 import { compactNumeric, compactPinyin, stripTone } from './pinyin';
+import { radicalKey } from './radicals';
 
 const HANZI = /\p{Script=Han}/u;
 
@@ -13,6 +14,7 @@ export interface IndexedEntry {
   numeric: string;
   meaningIt: string;
   meaningEn: string;
+  radicals: ReadonlySet<string>;
 }
 
 /** Per i significati: ignora maiuscole e accenti (`caffe` trova `caffè`). */
@@ -27,6 +29,7 @@ export function buildIndex(items: readonly LexicalItem[]): IndexedEntry[] {
     numeric: compactNumeric(item.pinyinNumeric),
     meaningIt: foldText(item.meaningIt),
     meaningEn: foldText(item.meaningEn),
+    radicals: new Set(item.breakdown.map((part) => radicalKey(part.radical))),
   }));
 }
 
@@ -84,7 +87,9 @@ function scoreEntry(query: string, entry: IndexedEntry): number {
     if (hanzi.startsWith(q)) return 80;
     if (hanzi.includes(q)) return 60;
     // Frase incollata: mostra le parole che contiene.
-    return q.includes(hanzi) ? 30 + hanzi.length : 0;
+    if (q.includes(hanzi)) return 30 + hanzi.length;
+    // Un solo segno: può essere il radicale di un carattere della parola.
+    return Array.from(q).length === 1 && entry.radicals.has(radicalKey(q)) ? 50 : 0;
   }
 
   const meaningQuery = foldText(query);

@@ -277,7 +277,7 @@ export const initialPhonemes: InitialPhoneme[] = [
         distinctiveFeatureIt: 'alveolo-palatale (/tɕ/, punta giù) vs retroflessa (/ʈʂ/, punta su)',
         pair: [
           { hanzi: '价', pinyin: 'jià', ipa: '/tɕja˥˩/', glossIt: 'prezzo' },
-          { hanzi: '炸', pinyin: 'zhà', ipa: '/ʈʂa˥˩/', glossIt: 'friggere' },
+          { hanzi: '炸', pinyin: 'zhà', ipa: '/ʈʂa˥˩/', glossIt: 'esplodere' },
         ],
       },
     ],

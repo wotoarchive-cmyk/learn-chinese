@@ -63,9 +63,9 @@ export const lessons: LessonUnit[] = [
       'Formulare le prime frasi affermative, negative (不 vs 没) e interrogative con 吗.',
     ],
     grammarAndPhoneticsNoteIt:
-      'In mandarino standard le lettere Pinyin "b, d, g" NON rappresentano suoni sonori come in italiano, bensì occlusive sorde non aspirate (/p, t, k/). Il contrasto fonologico si gioca tutto sul soffio d’aria delle aspirate "p, t, k" (/pʰ, tʰ, kʰ/). Sul piano tonale, due terzi toni adiacenti non restano mai entrambi bassi: il primo sale a 2° tono (/˧˥/), mentre "不" diventa 2° tono (bú /pu˧˥/) esclusivamente davanti a un 4° tono (es. 不是 bú shì, 不要 bú yào).',
+      'In mandarino standard le lettere Pinyin "b, d, g" non rappresentano suoni sonori come in italiano, bensì occlusive sorde non aspirate (/p, t, k/). Il contrasto fonologico si gioca tutto sul soffio d’aria delle aspirate "p, t, k" (/pʰ, tʰ, kʰ/). Sul piano tonale, due terzi toni adiacenti non restano mai entrambi bassi: il primo sale a 2° tono (/˧˥/), mentre "不" diventa 2° tono (bú /pu˧˥/) esclusivamente davanti a un 4° tono (es. 不是 bú shì, 不要 bú yào).',
     shenzhenFieldTipIt:
-      'A Shenzhen sentirai decine di accenti regionali: molti nativi del Guangdong attenuano le retroflesse (pronunciando "shì" vicino a "sì"), ma il tuo Pǔtōnghuà pulito con toni e aspirazioni corretti sarà compreso all’istante da fornitori, ingegneri e ristoratori.',
+      'A Shenzhen sentirai decine di accenti regionali: molti nativi del Guangdong attenuano le retroflesse (pronunciando "shì" vicino a "sì"), ma un Pǔtōnghuà con toni e aspirazioni curati è compreso senza difficoltà da fornitori, ingegneri e ristoratori.',
     phonemeIds: [
       'ini-b',
       'ini-p',
@@ -154,7 +154,7 @@ export const lessons: LessonUnit[] = [
         domain: 'core',
         difficulty: 1,
         instructionsIt:
-          'Ascolta "可以" (kěyǐ) e seleziona i TONI DI SUPERFICIE effettivamente pronunciati dopo l’applicazione del Tone Sandhi 3°+3°.',
+          'Ascolta "可以" (kěyǐ) e seleziona i toni di superficie effettivamente pronunciati dopo l’applicazione del Tone Sandhi 3°+3°.',
         explanationIt:
           'I toni lessicali di 可以 sono [3, 3], ma per la regola obbligatoria del sandhi del terzo tono il primo 3° tono sale a 2° tono: in superficie si pronuncia [2, 3] (/kʰɤ˧˥ i˨˩˦/).',
         tags: ['sandhi', 'terzo-tono'],
@@ -248,7 +248,7 @@ export const lessons: LessonUnit[] = [
     grammarAndPhoneticsNoteIt:
       'La sintassi quantitativa cinese segue rigorosamente l’ordine [NUMERO / DIMOSTRATIVO] + [CLASSIFICATORE] + [NOME]: es. 两块主板 (due schede madri), 这批货 (questo lotto di merce), 五百件 (500 pezzi). Con 多少 ("quanto/quanti") non avviene alcuna inversione interrogativa: "单价是多少？" ricalca l’ordine della risposta "单价是十块。".',
     shenzhenFieldTipIt:
-      'Nei mercati di Shenzhen nessuno dice "十元" a voce: si usa sempre "十块" (shí kuài) o "十块钱". Quando tratti cifre con 4 (四 sì) e 10 (十 shí), accompagna sempre la voce digitando il numero sulla calcolatrice del banco o su WeChat.',
+      'Nei mercati di Shenzhen a voce "十元" si sente di rado: si dice "十块" (shí kuài) o "十块钱". Quando tratti cifre con 4 (四 sì) e 10 (十 shí), accompagna sempre la voce digitando il numero sulla calcolatrice del banco o su WeChat.',
     phonemeIds: ['ini-sh', 'ini-s', 'ini-k', 'ini-q', 'fin-uai', 'fin-ian'],
     lexicalItemIds: [
       'core-liang',
@@ -414,13 +414,13 @@ export const lessons: LessonUnit[] = [
     estimatedMinutes: 35,
     objectivesIt: [
       'Riconoscere subito nei menu scritti i radicali del fuoco (火 / 灬) e del cibo (饣 / 麦) per intuire cotture e ingredienti.',
-      'Distinguere foneticamente e gastronomicamente 炒 (chǎo, wok), 蒸 (zhēng, vapore), 煮 (zhǔ, bollitura) e 炸 (zhà, frittura).',
+      'Distinguere foneticamente e gastronomicamente 炒 (chǎo, wok), 蒸 (zhēng, vapore), 煮 (zhǔ, bollitura) e 炸 (zhá, frittura).',
       'Usare la costruzione salvavita "我对 [ALLERGENE] 过敏" specificando anche olio di arachidi (花生油) e salsa di soia (酱油).',
     ],
     grammarAndPhoneticsNoteIt:
-      'Osserva la potenza semantica dei radicali nei quattro metodi di cottura: 炒 (火 + fonetico 少) e 炸 (火 + fonetico 乍) portano il fuoco a sinistra per cotture ad alta temperatura con olio; 煮 (fonetico 者 + fuoco 灬 sotto) e 蒸 (erba 艹 + fonetico 丞 + fuoco 灬 sotto) mostrano la fiamma sotto la pentola per bollitura e vapore! Per le allergie usa sempre la preposizione 对 (duì, "verso"): 我对花生过敏.',
+      'Osserva la potenza semantica dei radicali nei quattro metodi di cottura: 炒 (火 + fonetico 少) e 炸 (火 + fonetico 乍) portano il fuoco a sinistra per cotture ad alta temperatura con olio; 煮 (fonetico 者 + fuoco 灬 sotto) e 蒸 (erba 艹 + fonetico 丞 + fuoco 灬 sotto) mostrano la fiamma sotto la pentola per bollitura e vapore. Per le allergie usa sempre la preposizione 对 (duì, "verso"): 我对花生过敏.',
     shenzhenFieldTipIt:
-      'A Shenzhen convivono cucine opposte: i locali cantonesi/Chaoshan usano pochissimo peperoncino ma moltissimo olio di arachidi (花生油) e salsa d’ostriche/soia (con glutine); i locali dello Hunan (湘菜), diffusissimi in tutta Shenzhen, mettono peperoncino fresco anche nelle verdure saltate se non chiedi "免辣" (miǎnlà)!',
+      'A Shenzhen convivono cucine opposte: i locali cantonesi/Chaoshan usano pochissimo peperoncino ma moltissimo olio di arachidi (花生油) e salsa d’ostriche/soia (con glutine); i locali dello Hunan (湘菜), diffusissimi in tutta Shenzhen, mettono peperoncino fresco anche nelle verdure saltate se non chiedi "免辣" (miǎnlà).',
     phonemeIds: ['ini-ch', 'ini-zh', 'ini-l', 'ini-r', 'fin-eng', 'fin-ao'],
     lexicalItemIds: [
       'core-chi',
@@ -499,7 +499,7 @@ export const lessons: LessonUnit[] = [
         instructionsIt:
           'Scomponi il carattere 饭 (fàn, riso cotto / pasto, in 米饭): seleziona radicale semantico e componente fonetica.',
         explanationIt:
-          '饭 combina il radicale del cibo 饣 (forma laterale di 食) con la componente fonetica 反 (fǎn, presente anche in 板 bǎn!).',
+          '饭 combina il radicale del cibo 饣 (forma laterale di 食) con la componente fonetica 反 (fǎn, presente anche in 板 bǎn).',
         tags: ['cibo', 'radicali'],
         char: '饭',
         target: 'both',
@@ -514,9 +514,9 @@ export const lessons: LessonUnit[] = [
         domain: 'food',
         difficulty: 2,
         instructionsIt:
-          'Ascolta "炒" (chǎo, saltare nel wok) e distingui l’iniziale retroflessa aspirata /ʈʂʰ/ da quella non aspirata /ʈʂ/ (炸 zhà).',
+          'Ascolta "炒" (chǎo, saltare nel wok) e distingui l’iniziale retroflessa aspirata /ʈʂʰ/ da quella non aspirata /ʈʂ/ (炸 zhá).',
         explanationIt:
-          '炒 (chǎo /ʈʂʰɑu̯˨˩˦/) ha una forte aspirazione dopo il rilascio retroflesso (/ʈʂʰ/), mentre 炸 (zhà /ʈʂa˥˩/) e 煮 (zhǔ /ʈʂu˨˩˦/) sono prive di aspirazione (/ʈʂ/).',
+          '炒 (chǎo /ʈʂʰɑu̯˨˩˦/) ha una forte aspirazione dopo il rilascio retroflesso (/ʈʂʰ/), mentre 炸 (zhá /ʈʂa˧˥/) e 煮 (zhǔ /ʈʂu˨˩˦/) sono prive di aspirazione (/ʈʂ/).',
         tags: ['cottura', 'aspirazione', 'retroflesse'],
         stimulus: {
           ttsText: '炒',
@@ -687,7 +687,7 @@ export const lessons: LessonUnit[] = [
         instructionsIt:
           'Scomponi il carattere 凉 (liáng, fresco, in 凉茶): individua il radicale semantico del freddo e la componente fonetica.',
         explanationIt:
-          '凉 ha a sinistra il radicale del ghiaccio/freddo 冫 (due tratti, distinto dai tre tratti dell’acqua 氵!) e a destra la componente fonetica 京 (jīng).',
+          '凉 ha a sinistra il radicale del ghiaccio/freddo 冫 (due tratti, distinto dai tre tratti dell’acqua 氵) e a destra la componente fonetica 京 (jīng).',
         tags: ['radicali', 'ghiaccio'],
         char: '凉',
         target: 'both',
@@ -748,13 +748,13 @@ export const lessons: LessonUnit[] = [
     estimatedMinutes: 40,
     objectivesIt: [
       'Richiedere e confrontare un preventivo completo (报价 / 单价) distinguendo chiaramente 含税 (IVA 13% inclusa) e 不含税.',
-      'Negoziare 最低订货量 (MOQ), 折扣 (ricordando la logica invertita di 九折 = -10%!) e 交货期 (lead time).',
+      'Negoziare 最低订货量 (MOQ), 折扣 (ricordando la logica invertita di 九折 = 10% di sconto) e 交货期 (lead time).',
       'Tutelarsi contrattualmente conoscendo la differenza tra 定金 (caparra confirmatoria), 现货 (stock reale) e 合同 col timbro 公章.',
     ],
     grammarAndPhoneticsNoteIt:
       'Molti termini chiave del commercio cinese contengono il radicale della conchiglia-moneta 贝 (货 merce, 质 qualità, 贴 applicare, 贵 caro, 费 costo) o della parola/accordo 讠 (订 ordinare). Nella trattativa usa la struttura condizionale "...的话" (de huà = "nel caso in cui..."): es. "不含税的话，单价能便宜多少？" ("Nel caso sia IVA esclusa, di quanto può scendere il prezzo unitario?").',
     shenzhenFieldTipIt:
-      'Prima di versare il 30% di 定金 a un nuovo fornitore di Shenzhen, verifica la sua licenza commerciale (营业执照 yíngyè zhízhào), assicurati che il conto bancario beneficiario corrisponda esattamente alla ragione sociale nel 合同, e fai firmare un 封样 (golden sample) fisico.',
+      'Prima di versare il 30% di 定金 a un nuovo fornitore di Shenzhen, verifica la sua licenza commerciale (营业执照 yíngyè zhízhào), assicurati che il conto bancario beneficiario corrisponda esattamente alla ragione sociale nel 合同, e fai firmare un 封样 (golden sample) fisico. Per legge il 定金 ha effetto di caparra solo fino al 20% del valore del contratto.',
     phonemeIds: ['ini-j', 'ini-q', 'ini-x', 'ini-zh', 'fin-iao', 'fin-ui'],
     lexicalItemIds: [
       'biz-baojia',
@@ -924,9 +924,9 @@ export const lessons: LessonUnit[] = [
       'Gestire l’ispezione 质检 (QC) contestando eventuali 不良品 (unità difettose NG) prima del saldo finale.',
     ],
     grammarAndPhoneticsNoteIt:
-      'Nel registro `tech-hybrid` di Shenzhen le sigle inglesi tecniche (BOM, PCB, SMT, Type-C, I2C, NG) si incastrano direttamente nella sintassi cinese senza traduzione, spesso prima di un testa nominale cinese: "BOM配单", "SMT贴片", "Type-C接口". Sul piano fonetico attenzione al sandhi 3°+3° in 主板 (zhǔbǎn -> /ʈʂu˧˥ pan˨˩˦/) e al contrasto -in vs -ing / -an vs -ang in 芯片 (xīnpiàn), 样品 (yàngpǐn) e 量产 (liàngchǎn).',
+      'Nel registro `tech-hybrid` di Shenzhen le sigle inglesi tecniche (BOM, PCB, SMT, Type-C, I2C, NG) si incastrano direttamente nella sintassi cinese senza traduzione, spesso prima di una testa nominale cinese: "BOM配单", "SMT贴片", "Type-C接口". Sul piano fonetico attenzione al sandhi 3°+3° in 主板 (zhǔbǎn -> /ʈʂu˧˥ pan˨˩˦/) e al contrasto -in vs -ing / -an vs -ang in 芯片 (xīnpiàn), 样品 (yàngpǐn) e 量产 (liàngchǎn).',
     shenzhenFieldTipIt:
-      'Quando fai fare "一站式配单" (BOM kitting) + "SMT贴片打样" per 20–50 schede prototipo a Shenzhen, chiedi sempre foto ad alta risoluzione della prima scheda uscita dal forno reflow ("首件确认" shǒujiàn quèrèn = First Article Inspection) prima che la linea monti tutte le restanti schede!',
+      'Quando fai fare "一站式配单" (BOM kitting) + "SMT贴片打样" per 20–50 schede prototipo a Shenzhen, chiedi sempre foto ad alta risoluzione della prima scheda uscita dal forno reflow ("首件确认" shǒujiàn quèrèn = First Article Inspection) prima che la linea monti tutte le restanti schede.',
     phonemeIds: [
       'ini-zh',
       'ini-ch',
@@ -983,8 +983,8 @@ export const lessons: LessonUnit[] = [
           speaker: 'Ingegner Chen',
           roleIt: 'Responsabile Produzione PCBA',
           zh: '五十块里有两块不良品，是引脚焊接问题。修好以后下周可以开模准备量产！',
-          pinyin: 'Wǔshí kuài lǐ yǒu liǎng kuài bùliángpǐn, shì yǐnjiǎo hànjiē wèntí. Xiūhǎo yǐhòu xià zhōu kěyǐ kāimó zhǔnbèi liàngchǎn!',
-          ipaStrict: '/u˨˩ ʂʅ˧˥ kʰwai̯˥˩ li˨˩ jou̯˧˥ ljɑŋ˨˩ kʰwai̯˥˩ pu˥˩ ljɑŋ˧˥ pʰin˨˩ | ʂʅ˥˩ in˧˥ tɕjɑu̯˨˩ xan˥˩ tɕjɛ˥ wən˥˩ tʰi˧˥ | ɕjou̯˥ xɑu̯˨˩ i˨˩ xou̯˥˩ ɕja˥˩ ʈʂou̯˥ kʰɤ˧˥ i˨˩ kʰai̯˥ mo˧˥ ʈʂwən˨˩ pei̯˥˩ ljɑŋ˥˩ ʈʂʰan˨˩˦/',
+          pinyin: 'Wǔshí kuài lǐ yǒu liǎng kuài bùliángpǐn, shì yǐnjiǎo hànjiē wèntí. Xiūhǎo yǐhòu xià zhōu kěyǐ kāimú zhǔnbèi liàngchǎn!',
+          ipaStrict: '/u˨˩ ʂʅ˧˥ kʰwai̯˥˩ li˨˩ jou̯˧˥ ljɑŋ˨˩ kʰwai̯˥˩ pu˥˩ ljɑŋ˧˥ pʰin˨˩ | ʂʅ˥˩ in˧˥ tɕjɑu̯˨˩ xan˥˩ tɕjɛ˥ wən˥˩ tʰi˧˥ | ɕjou̯˥ xɑu̯˨˩ i˨˩ xou̯˥˩ ɕja˥˩ ʈʂou̯˥ kʰɤ˧˥ i˨˩ kʰai̯˥ mu˧˥ ʈʂwən˨˩ pei̯˥˩ ljɑŋ˥˩ ʈʂʰan˨˩˦/',
           it: 'Su cinquanta schede ci sono due pezzi non conformi dovuti alla saldatura dei pin. Una volta rilavorati, settimana prossima possiamo aprire lo stampo e preparare la produzione di massa!',
         },
       ],
@@ -998,7 +998,7 @@ export const lessons: LessonUnit[] = [
         instructionsIt:
           'Scomponi il carattere 锂 (lǐ, litio, in 锂电): individua il radicale chimico-semantico e la componente fonetica.',
         explanationIt:
-          'Nella nomenclatura chimica cinese tutti i metalli solidi a temperatura ambiente portano il radicale 钅 (metallo) unito a un carattere fonetico: 钅 + 里 (lǐ) = 锂 (Litio)!',
+          'Nella nomenclatura chimica cinese tutti i metalli solidi a temperatura ambiente portano il radicale 钅 (metallo) unito a un carattere fonetico: 钅 + 里 (lǐ) = 锂 (litio).',
         tags: ['batterie', 'chimica', 'metallo'],
         char: '锂',
         target: 'both',
@@ -1013,7 +1013,7 @@ export const lessons: LessonUnit[] = [
         domain: 'tech',
         difficulty: 3,
         instructionsIt:
-          'Ascolta "主板" (zhǔbǎn, scheda madre) e indica i TONI DI SUPERFICIE effettivamente pronunciati per effetto del Tone Sandhi.',
+          'Ascolta "主板" (zhǔbǎn, scheda madre) e indica i toni di superficie effettivamente pronunciati per effetto del Tone Sandhi.',
         explanationIt:
           '主 (3° tono) + 板 (3° tono) innesca il sandhi 3°+3° obbligatorio: in superficie la parola viene pronunciata [2, 3] (/ʈʂu˧˥ pan˨˩˦/).',
         tags: ['sandhi', 'hardware'],

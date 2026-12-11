@@ -1,17 +1,23 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import {
+  AlertCircle,
   ArrowRight,
   Blocks,
+  CheckCircle2,
+  Download,
   Ear,
   Grid2x2Check,
   RotateCcw,
   Sparkles,
+  Upload,
 } from 'lucide-react';
 import { lexicon as defaultLexicon } from '../../data/lexicon';
 import { phonemes as defaultPhonemes } from '../../data/phonemes';
 import type { Domain, LexicalItem, Phoneme } from '../../types/curriculum';
 import {
   MASTERY_LABELS_IT,
+  buildSrsBackupFilename,
+  parseSrsBackup,
   useSRS,
   type SrsErrorKind,
 } from '../../hooks/useSRS';
@@ -84,6 +90,19 @@ const ERROR_AREA_LABELS: Record<SrsErrorKind, string> = {
   meaning: 'Sintassi e significato',
 };
 
+const MAX_BACKUP_FILE_BYTES = 5 * 1024 * 1024;
+
+type BackupFeedback =
+  | { tone: 'ok'; message: string }
+  | { tone: 'error'; message: string }
+  | null;
+
+interface PendingImport {
+  rawJson: string;
+  fileName: string;
+  cardsCount: number;
+}
+
 export function Drills({
   lexicalItems = defaultLexicon,
   phonemes = defaultPhonemes,
@@ -93,6 +112,9 @@ export function Drills({
   const [pairSubtype, setPairSubtype] = useState<MinimalPairSubtype | 'all'>('all');
   const [session, setSession] = useState<ActiveSession | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [backupFeedback, setBackupFeedback] = useState<BackupFeedback>(null);
+  const [pendingImport, setPendingImport] = useState<PendingImport | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const srs = useSRS({
     lexicalItems,
@@ -100,6 +122,112 @@ export function Drills({
     dailyGoal: 15,
     newItemsPerDay: 8,
   });
+
+  const handleExportBackup = useCallback(() => {
+    try {
+      const json = srs.exportProgress();
+      const filename = buildSrsBackupFilename();
+      const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      setPendingImport(null);
+      setBackupFeedback({
+        tone: 'ok',
+        message:
+          srs.stats.totalTracked > 0
+            ? `Backup esportato (${srs.stats.totalTracked} voci) in ${filename}.`
+            : `Backup esportato in ${filename} (storico attualmente vuoto).`,
+      });
+    } catch {
+      setBackupFeedback({
+        tone: 'error',
+        message: 'Impossibile esportare il file JSON da questo browser.',
+      });
+    }
+  }, [srs]);
+
+  const handleImportFileSelected = useCallback(
+    async (event: ChangeEvent<HTMLInputElement>) => {
+      const inputEl = event.target;
+      const file = inputEl.files?.[0];
+      inputEl.value = '';
+      if (!file) return;
+
+      setConfirmReset(false);
+      setPendingImport(null);
+
+      if (file.size > MAX_BACKUP_FILE_BYTES) {
+        setBackupFeedback({
+          tone: 'error',
+          message:
+            'File troppo grande (limite 5 MB). I progressi attuali non sono stati modificati.',
+        });
+        return;
+      }
+
+      let text: string;
+      try {
+        text = await file.text();
+      } catch {
+        setBackupFeedback({
+          tone: 'error',
+          message:
+            'Impossibile leggere il file selezionato. I progressi attuali sono rimasti invariati.',
+        });
+        return;
+      }
+
+      const preview = parseSrsBackup(text, srs.dailyGoal);
+      if (!preview.ok) {
+        setBackupFeedback({ tone: 'error', message: preview.error });
+        return;
+      }
+
+      // Se esistono già progressi locali, chiedi conferma esplicita prima di sovrascriverli
+      if (srs.stats.totalTracked > 0) {
+        setBackupFeedback(null);
+        setPendingImport({
+          rawJson: text,
+          fileName: file.name,
+          cardsCount: preview.importedCardsCount,
+        });
+        return;
+      }
+
+      const applied = srs.importProgress(text);
+      if (!applied.ok) {
+        setBackupFeedback({ tone: 'error', message: applied.error });
+        return;
+      }
+      setBackupFeedback({
+        tone: 'ok',
+        message: `Backup importato da ${file.name}: ripristinate ${applied.importedCardsCount} voci.`,
+      });
+    },
+    [srs],
+  );
+
+  const handleConfirmImport = useCallback(() => {
+    if (!pendingImport) return;
+    const applied = srs.importProgress(pendingImport.rawJson);
+    const { fileName } = pendingImport;
+    setPendingImport(null);
+    if (!applied.ok) {
+      setBackupFeedback({ tone: 'error', message: applied.error });
+      return;
+    }
+    setBackupFeedback({
+      tone: 'ok',
+      message: `Backup importato da ${fileName}: ripristinate ${applied.importedCardsCount} voci.`,
+    });
+  }, [pendingImport, srs]);
 
   const filteredQueue = useMemo(
     () => srs.getDailyQueue({ domain, maxItems: 20 }),
@@ -629,42 +757,145 @@ export function Drills({
           </section>
         )}
 
-        {/* Reset opzionale dei progressi SRS */}
-        {srs.stats.totalTracked > 0 && (
-          <div className="flex justify-end pt-1">
-            {!confirmReset ? (
+        {/* Backup JSON e gestione dati SRS locali */}
+        <section
+          aria-label="Backup e ripristino progressi SRS"
+          className="rounded-xl border border-line bg-surface p-5"
+        >
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-sm font-semibold text-ink">
+                Backup progressi SRS
+              </h2>
+              <p className="mt-0.5 text-xs text-muted">
+                Esporta lo storico salvato in locale in formato JSON o ripristinalo su un
+                altro dispositivo.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => setConfirmReset(true)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 text-xs text-muted hover:text-accent"
+                onClick={handleExportBackup}
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-line bg-paper px-3.5 text-xs font-medium text-ink transition-colors hover:border-ink sm:flex-none"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>Azzera progressi SRS</span>
+                <Download className="h-3.5 w-3.5" />
+                <span>Esporta JSON</span>
               </button>
-            ) : (
-              <div className="flex items-center gap-2 rounded-lg border border-accent/40 bg-surface px-3 py-1.5 text-xs">
-                <span className="text-ink">Azzerare tutto lo storico SRS?</span>
+
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-line bg-paper px-3.5 text-xs font-medium text-ink transition-colors hover:border-ink sm:flex-none"
+              >
+                <Upload className="h-3.5 w-3.5" />
+                <span>Importa JSON</span>
+              </button>
+
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json,.json"
+                onChange={handleImportFileSelected}
+                aria-label="Seleziona file JSON di backup SRS"
+                className="sr-only"
+              />
+            </div>
+          </div>
+
+          {pendingImport && (
+            <div
+              role="region"
+              aria-label="Conferma importazione backup"
+              className="mt-3 flex flex-col gap-2.5 rounded-lg border border-accent/40 bg-paper px-3.5 py-3 text-xs sm:flex-row sm:items-center sm:justify-between"
+            >
+              <p className="text-ink">
+                Backup valido (<strong>{pendingImport.cardsCount} voci</strong> da{' '}
+                <code>{pendingImport.fileName}</code>). Sostituire le{' '}
+                <strong>{srs.stats.totalTracked} voci</strong> attuali?
+              </p>
+              <div className="flex shrink-0 items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => {
-                    srs.resetProgress();
-                    setConfirmReset(false);
-                  }}
-                  className="min-h-[34px] rounded bg-accent px-2.5 font-medium text-paper"
+                  onClick={handleConfirmImport}
+                  className="min-h-[38px] rounded-lg bg-accent px-3 font-medium text-paper"
                 >
-                  Conferma
+                  Ripristina
                 </button>
                 <button
                   type="button"
-                  onClick={() => setConfirmReset(false)}
-                  className="min-h-[34px] rounded border border-line px-2.5 text-muted"
+                  onClick={() => setPendingImport(null)}
+                  className="min-h-[38px] rounded-lg border border-line bg-surface px-3 text-muted hover:text-ink"
                 >
                   Annulla
                 </button>
               </div>
-            )}
-          </div>
-        )}
+            </div>
+          )}
+
+          {backupFeedback && (
+            <div
+              role={backupFeedback.tone === 'error' ? 'alert' : 'status'}
+              aria-live="polite"
+              className={`mt-3 flex items-start gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${
+                backupFeedback.tone === 'ok'
+                  ? 'border-ok/35 bg-ok/[0.06] text-ink'
+                  : 'border-accent/40 bg-accent/[0.06] text-accent'
+              }`}
+            >
+              {backupFeedback.tone === 'ok' ? (
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ok" />
+              ) : (
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              )}
+              <span>{backupFeedback.message}</span>
+            </div>
+          )}
+
+          {srs.stats.totalTracked > 0 && (
+            <div className="mt-4 flex justify-end border-t border-line pt-3">
+              {!confirmReset ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPendingImport(null);
+                    setConfirmReset(true);
+                  }}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 text-xs text-muted hover:text-accent"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Azzera progressi SRS</span>
+                </button>
+              ) : (
+                <div className="flex flex-wrap items-center gap-2 rounded-lg border border-accent/40 bg-paper px-3 py-1.5 text-xs">
+                  <span className="text-ink">Azzerare tutto lo storico SRS?</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      srs.resetProgress();
+                      setConfirmReset(false);
+                      setPendingImport(null);
+                      setBackupFeedback({
+                        tone: 'ok',
+                        message: 'Storico SRS azzerato.',
+                      });
+                    }}
+                    className="min-h-[34px] rounded bg-accent px-2.5 font-medium text-paper"
+                  >
+                    Conferma
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmReset(false)}
+                    className="min-h-[34px] rounded border border-line bg-surface px-2.5 text-muted"
+                  >
+                    Annulla
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );

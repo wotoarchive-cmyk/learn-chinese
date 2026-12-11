@@ -1,5 +1,81 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { GIVE_UP_MS, START_FALLBACK_MS, trackUtterance } from './useSpeech';
+import { GIVE_UP_MS, START_FALLBACK_MS, VOICES_TIMEOUT_MS, trackUtterance, watchVoices } from './useSpeech';
+
+const voice = (lang: string) => ({ lang, localService: true }) as SpeechSynthesisVoice;
+
+function fakeSynth(initial: SpeechSynthesisVoice[] = []) {
+  const listeners = new Set<() => void>();
+  const synth = {
+    voices: initial,
+    listeners,
+    getVoices: () => synth.voices,
+    addEventListener: (_: 'voiceschanged', fn: () => void) => void listeners.add(fn),
+    removeEventListener: (_: 'voiceschanged', fn: () => void) => void listeners.delete(fn),
+    /** Simula l'arrivo asincrono della lista. */
+    load(voices: SpeechSynthesisVoice[]) {
+      synth.voices = voices;
+      listeners.forEach((fn) => fn());
+    },
+  };
+  return synth;
+}
+
+describe('watchVoices', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('riporta subito la voce cinese già caricata', () => {
+    const zh = voice('zh-CN');
+    const onChange = vi.fn();
+    watchVoices(fakeSynth([zh]), onChange);
+    expect(onChange).toHaveBeenLastCalledWith(zh, 'ready');
+  });
+
+  it('non dichiara "nessuna voce" mentre la lista sta ancora arrivando', () => {
+    const synth = fakeSynth();
+    const onChange = vi.fn();
+    watchVoices(synth, onChange);
+    vi.advanceTimersByTime(VOICES_TIMEOUT_MS - 1);
+    expect(onChange).not.toHaveBeenCalled();
+    synth.load([voice('zh-CN')]);
+    expect(onChange).toHaveBeenLastCalledWith(expect.anything(), 'ready');
+  });
+
+  it('se la lista resta vuota, dopo l’attesa segnala che la voce manca', () => {
+    const onChange = vi.fn();
+    watchVoices(fakeSynth(), onChange);
+    vi.advanceTimersByTime(VOICES_TIMEOUT_MS);
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(null, 'no-voice');
+  });
+
+  it('con sole voci non mandarine segnala che la voce manca', () => {
+    const onChange = vi.fn();
+    watchVoices(fakeSynth([voice('it-IT'), voice('zh-HK')]), onChange);
+    expect(onChange).toHaveBeenLastCalledWith(null, 'no-voice');
+  });
+
+  it('trova la voce anche se il browser non emette voiceschanged', () => {
+    const synth = fakeSynth();
+    const onChange = vi.fn();
+    watchVoices(synth, onChange);
+    synth.voices = [voice('zh-CN')];
+    vi.advanceTimersByTime(VOICES_TIMEOUT_MS);
+    expect(onChange).toHaveBeenLastCalledWith(expect.anything(), 'ready');
+  });
+
+  it('allo smontaggio stacca listener e timer', () => {
+    const synth = fakeSynth();
+    const onChange = vi.fn();
+    watchVoices(synth, onChange)();
+    vi.advanceTimersByTime(VOICES_TIMEOUT_MS);
+    expect(synth.listeners.size).toBe(0);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+});
 
 function setup() {
   const synth = { speaking: false, pending: true };

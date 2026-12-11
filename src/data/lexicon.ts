@@ -82,7 +82,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'ATTENZIONE ASSOLUTA: "有" si nega ESCLUSIVAMENTE con "没" (没有 méiyǒu, "non avere / non c’è"), MAI con "不"! A Huaqiangbei "有现货吗？" (Yǒu xiànhuò ma?, "Avete stock pronto?") è la prima frase di ogni trattativa.',
+      '有 si nega con 没: 没有 (méiyǒu, “non avere / non c’è”). La forma *不有 non esiste. A Huaqiangbei “有现货吗？” (Yǒu xiànhuò ma?, “Avete stock pronto?”) apre di solito la trattativa.',
     examples: [
       {
         zh: '请问，这款芯片有现货吗？',
@@ -123,7 +123,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Collega due sostantivi ("我是采购" Wǒ shì cǎigòu, "Sono il buyer"), ma NON si usa davanti agli aggettivi semplici (non si dice *我是好, bensì 我很好). Pronuncia la vocale apicale retroflessa /ʅ/ tenendo la lingua alta dopo /ʂ/.',
+      'Collega due sostantivi (“我是采购” Wǒ shì cǎigòu, “Sono il buyer”). Davanti agli aggettivi semplici di norma non si usa: si dice 我很好, non *我是好. La vocale è l’apicale retroflessa /ʅ/: la lingua resta sollevata nella posizione di /ʂ/.',
     examples: [
       {
         zh: '这个报价是含税的吗？',
@@ -205,7 +205,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'REGOLA DI SANDHI OBBLIGATORIA: "不" è 4° tono (bù /pu˥˩/) davanti a 1°, 2° e 3° tono, ma sale al 2° tono (bú /pu˧˥/) davanti a un altro 4° tono! Es. 不是 -> bú shì, 不要 -> bú yào, 不辣 -> bú là.',
+      'Sandhi di 不: si legge bù (4° tono, /pu˥˩/) davanti a 1°, 2° e 3° tono, e bú (2° tono, /pu˧˥/) davanti a un altro 4° tono. Esempi: 不是 bú shì, 不要 bú yào, 不辣 bú là.',
     examples: [
       {
         zh: '这个价格不含税，也不含运费。',
@@ -287,7 +287,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'SANDHI DI 一: resta 1° tono (yī /i˥/) quando conti o nei numeri di serie/telefono (spesso letto yāo /jɑu̯˥/ al telefono per non confonderlo con 七 qī!). Diventa 2° tono (yí /i˧˥/) davanti a 4° tono (一件 yí jiàn, 一下 yíxià) e 4° tono (yì /i˥˩/) davanti a 1°, 2°, 3° tono (一批 yì pī, 一百 yìbǎi).',
+      'Sandhi di 一: resta al 1° tono (yī /i˥/) quando si conta e nei numeri di serie. Si legge yí (2° tono) davanti a un 4° tono (一件 yí jiàn, 一下 yíxià) e yì (4° tono) davanti a 1°, 2° e 3° tono (一批 yì pī, 一百 yìbǎi). Al telefono la cifra 1 si legge spesso yāo (/jɑu̯˥/), per non confonderla con 七 qī.',
     examples: [
       {
         zh: '请先给我发一个样品看一下。',
@@ -328,7 +328,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Davanti a qualsiasi classificatore (两个 liǎng gè, 两块 liǎng kuài, 两件 liǎng jiàn, 两百 liǎngbǎi) devi usare SEMPRE "两" e mai "二" (èr)! "二" si usa per contare in astratto (1, 2, 3), nei decimali (0.2), nelle date e nei numeri civici/di stanza.',
+      'Davanti ai classificatori il “due” è 两, non 二: 两个 liǎng gè, 两块 liǎng kuài, 两件 liǎng jiàn. Con 百 sono corretti sia 两百 sia 二百. 二 si usa per contare in astratto (1, 2, 3), nei decimali (0.2), nelle date e nei numeri civici o di stanza.',
     examples: [
       {
         zh: '打样大概需要两天时间。',
@@ -369,7 +369,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Attenzione massima a Shenzhen nei mercati di Huaqiangbei: molti commercianti del Sud pronunciano "十" (shí /ʂʅ˧˥/) senza retroflessione, quasi [sɿ˧˥], avvicinandolo pericolosamente a "四" (sì /sɿ˥˩/, quattro)! Fissa l’attenzione sul TONO (2° ascendente per 10, 4° discendente secco per 4) e usa sempre i gesti cinesi delle dita o la calcolatrice.',
+      'A Huaqiangbei diversi commercianti del Sud pronunciano 十 (shí /ʂʅ˧˥/) senza retroflessione, quasi [sɿ˧˥], vicino a 四 (sì /sɿ˥˩/, “quattro”). A distinguerli è soprattutto il tono: ascendente per 10, discendente per 4. Per confermare una cifra aiutano i gesti cinesi delle dita o la calcolatrice.',
     examples: [
       {
         zh: '单价十四块，四十件起订。',
@@ -410,7 +410,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'A differenza dell’italiano "cento", in cinese vuole SEMPRE il numero davanti: "一百" (yìbǎi = 100), "两百" o "二百" (liǎngbǎi / èrbǎi = 200). Nel parlato rapido d’affari "一百五" (yìbǎi wǔ) sottintende le decine = 150 (NON 105, che si dice obbligatoriamente "一百零五" yìbǎi líng wǔ)!',
+      'Per indicare la quantità “cento” richiede il numero davanti: 一百 yìbǎi = 100; 两百 liǎngbǎi o 二百 èrbǎi = 200. Nel parlato commerciale 一百五 (yìbǎi wǔ) sottintende le decine e vale 150; 105 si dice 一百零五 (yìbǎi líng wǔ).',
     examples: [
       {
         zh: '最低订货量是五百个。',
@@ -451,7 +451,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'In cinese un numero o un dimostrativo (这 zhè, 那 nà) NON può toccare direttamente il sostantivo: serve sempre un classificatore in mezzo! Nel parlato naturale "个" perde quasi sempre il tono pieno diventando neutro (/kə/, es. 三个 sān ge, 这个 zhège).',
+      'Tra un numero o un dimostrativo (这 zhè, 那 nà) e il sostantivo serve di norma un classificatore; 个 è il più generico. Fanno eccezione le parole che funzionano già da unità, come 天 (giorno) e 年 (anno). Nel parlato naturale 个 passa spesso al tono neutro (/kə/): 三个 sān ge, 这个 zhège.',
     examples: [
       {
         zh: '这个接口是Type-C的。',
@@ -492,7 +492,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Doppio ruolo indispensabile a Shenzhen: 1) nel parlato quotidiano sostituisce sempre "元" (yuán, riservato a menu scritti e contratti): "五十块" = 50 RMB; 2) come classificatore tecnico si usa per schede elettroniche, schermi e batterie ("一块主板" yí kuài zhǔbǎn, "一块电池" yí kuài diànchí)!',
+      'Ha due usi frequenti a Shenzhen. 1) Nel parlato sostituisce di norma 元 (yuán), che resta su menu e contratti: 五十块 = 50 RMB. 2) Come classificatore conta schede elettroniche, schermi e batterie: 一块主板 yí kuài zhǔbǎn, 一块电池 yí kuài diànchí.',
     examples: [
       {
         zh: '这块主板单价八十五块。',
@@ -574,7 +574,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Parola chiave nel controllo qualità e negli ordini B2B a Shenzhen: "这批货" (zhè pī huò = questo lotto di produzione), "分批交货" (fēnpī jiāohuò = consegna scaglionata in più lotti), "批发" (pīfā = vendita all’ingrosso). Ricorda la forte aspirazione iniziale /pʰ/!',
+      'Termine ricorrente nel controllo qualità e negli ordini B2B a Shenzhen: 这批货 (zhè pī huò, questo lotto), 分批交货 (fēnpī jiāohuò, consegna in più lotti), 批发 (pīfā, vendita all’ingrosso). L’iniziale /pʰ/ è fortemente aspirata.',
     examples: [
       {
         zh: '这批电池的质检报告出来了吗？',
@@ -626,7 +626,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'In mandarino il pronome interrogativo resta esattamente nella posizione in cui andrà la risposta, SENZA invertire la frase: "多少钱？" (Duōshao qián? = Quanti soldi?), "最低订货量是多少？" (L’MOQ è quanto?). Il classificatore dopo 多少 è facoltativo.',
+      'La parola interrogativa resta dove andrà la risposta, senza invertire la frase: “多少钱？” (Duōshao qián? = quanto costa?), “最低订货量是多少？” (qual è il MOQ?). Dopo 多少 il classificatore è facoltativo.',
     examples: [
       {
         zh: '这个芯片一千片多少钱？',
@@ -678,7 +678,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Esempio da manuale di Tone Sandhi 3°+3°: i due terzi toni lessicali [3, 3] si pronunciano obbligatoriamente [2, 3] -> "kěyǐ" suona /kʰɤ˧˥ i˨˩˦/! Da solo ("可以！") significa "Affare fatto / Va benissimo"; a fine frase "…可以吗？" trasforma qualunque richiesta in una domanda cortese ed efficace.',
+      'Esempio tipico di sandhi 3°+3°: i toni lessicali [3, 3] si realizzano [2, 3], quindi kěyǐ suona /kʰɤ˧˥ i˨˩˦/. Da solo (“可以！”) vale “va bene, d’accordo”; in coda a una frase (“…可以吗？”) la trasforma in una richiesta cortese.',
     examples: [
       {
         zh: '微信付款可以吗？',
@@ -714,12 +714,12 @@ export const lexicon: LexicalItem[] = [
         radicalMeaningIt: 'bocca / parola',
         strokeCount: 6,
         semanticNoteIt:
-          'Composto fono-semantico limpidissimo: bocca/funzione grammaticale parlata (口) + componente fonetica 马 (mǎ, cavallo).',
+          'Composto fono-semantico trasparente: bocca, cioè funzione grammaticale parlata (口), + componente fonetica 马 (mǎ, cavallo).',
         phoneticComponent: '马',
       },
     ],
     usageNoteIt:
-      'Aggiunto in fondo a qualsiasi frase affermativa, la trasforma istantaneamente in una domanda sì/no senza cambiare l’ordine delle parole. Va pronunciato leggerissimo, breve e senza accento tonale proprio (tono neutro 5). Non usarlo quando nella frase c’è già una parola interrogativa come 多少 o 什么!',
+      'In coda a una frase affermativa la trasforma in una domanda sì/no, senza cambiare l’ordine delle parole. Si pronuncia leggero e breve, al tono neutro (5). Non si aggiunge quando la frase contiene già una parola interrogativa, come 多少 o 什么.',
     examples: [
       {
         zh: '这道菜是蒸的吗？',
@@ -764,7 +764,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Tecnica regina dei dàpàidàng (大排档, ristoranti notturni all’aperto di Shenzhen): richiede il famoso "锅气" (guōqì, cantonese "wok hei", il profumo affumicato del wok rovente). Attenzione agli allergici: per il "炒" i cuochi usano spesso olio di arachidi (花生油) e salsa di soia (glutine)!',
+      'Tecnica tipica dei dàpàidàng (大排档, i ristoranti serali all’aperto di Shenzhen), dove si cerca il 锅气 (guōqì, in cantonese “wok hei”), il profumo tostato del wok rovente. Allergie: nei saltati si usano spesso olio di arachidi (花生油) e salsa di soia, che contiene glutine.',
     examples: [
       {
         zh: '来一盘干炒牛河，少油。',
@@ -846,7 +846,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Indica la cottura per immersione in liquido bollente (spaghetti, ravioli 水饺, ingredienti dell’hotpot 火锅). Nei locali di Chaoshan beef hotpot a Shenzhen trovi scritto sui cartellini i secondi esatti: "煮八秒" (zhǔ bā miǎo = bollire per 8 secondi)!',
+      'Cottura per immersione in un liquido bollente: spaghetti, ravioli (水饺), ingredienti dell’hotpot (火锅). Nei locali di hotpot di manzo Chaoshan i tempi di cottura sono spesso indicati sui cartellini; per le fettine si usa anche 涮 (shuàn, scottare), per esempio “涮8秒”, 8 secondi.',
     examples: [
       {
         zh: '吊龙牛肉在汤里煮八秒就可以吃。',
@@ -865,10 +865,10 @@ export const lexicon: LexicalItem[] = [
   {
     id: 'food-zha',
     simplified: '炸',
-    pinyin: 'zhà',
-    pinyinNumeric: 'zha4',
-    ipaStrict: '/ʈʂa˥˩/',
-    tonePattern: [4],
+    pinyin: 'zhá',
+    pinyinNumeric: 'zha2',
+    ipaStrict: '/ʈʂa˧˥/',
+    tonePattern: [2],
     domain: 'food',
     register: 'standard',
     meaningIt: 'friggere in olio abbondante',
@@ -876,8 +876,8 @@ export const lexicon: LexicalItem[] = [
     breakdown: [
       {
         char: '炸',
-        pinyin: 'zhà',
-        ipa: '/ʈʂa˥˩/',
+        pinyin: 'zhá',
+        ipa: '/ʈʂa˧˥/',
         radical: '火',
         radicalMeaningIt: 'fuoco',
         strokeCount: 9,
@@ -887,18 +887,18 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Attenzione al tono: nel mandarino standard della Cina continentale "炸" = "friggere" è tradizionalmente 2° tono (zhá, es. 炸鸡 zhá jī), ma a Shenzhen e in tutto il Sud il 4° tono (zhà /ʈʂa˥˩/, omofono di "esplodere") è diffusissimo nel parlato quotidiano. Attenzione alla contaminazione da glutine (impanature) nell’olio di frittura condiviso!',
+      'In mandarino standard “friggere” è 炸 zhá (2° tono, /ʈʂa˧˥/), come in 炸鸡 zhájī. Lo stesso carattere letto zhà (4° tono) significa “esplodere” (爆炸 bàozhà). Alcuni parlanti, specie nel Sud, dicono zhà anche per friggere. Allergie: l’olio di frittura condiviso può essere contaminato da glutine (impanature).',
     examples: [
       {
         zh: '炸春卷的油炸过面粉制品吗？',
-        pinyin: 'Zhà chūnjuǎn de yóu zháguo miànfěn zhìpǐn ma?',
-        ipa: '/ʈʂa˥˩ ʈʂʰwən˥ tɕɥɛn˨˩ tə jou̯˧˥ ʈʂa˧˥ kwo mjɛn˥˩ fən˨˩ ʈʂʅ˥˩ pʰin˨˩ ma/',
+        pinyin: 'Zhá chūnjuǎn de yóu zháguo miànfěn zhìpǐn ma?',
+        ipa: '/ʈʂa˧˥ ʈʂʰwən˥ tɕɥɛn˨˩ tə jou̯˧˥ ʈʂa˧˥ kwo mjɛn˥˩ fən˨˩ ʈʂʅ˥˩ pʰin˨˩ ma/',
         it: 'L’olio usato per friggere gli involtini primavera ha fritto prodotti con farina di grano?',
       },
       {
         zh: '小朋友喜欢吃炸鸡翅。',
-        pinyin: 'Xiǎopéngyou xǐhuan chī zhà jīchì.',
-        ipa: '/ɕjɑu̯˨˩ pʰəŋ˧˥ jou̯ ɕi˨˩ xwan ʈʂʰʅ˥ ʈʂa˥˩ tɕi˥ ʈʂʰʅ˥˩/',
+        pinyin: 'Xiǎopéngyou xǐhuan chī zhá jīchì.',
+        ipa: '/ɕjɑu̯˨˩ pʰəŋ˧˥ jou̯ ɕi˨˩ xwan ʈʂʰʅ˥ ʈʂa˧˥ tɕi˥ ʈʂʰʅ˥˩/',
         it: 'Ai bambini piace mangiare le alette di pollo fritte.',
       },
     ],
@@ -928,7 +928,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Shenzhen è una metropoli di immigrati con milioni di abitanti provenienti da Hunan (湘菜 Xiāngcài) e Sichuan (川菜 Chuāncài): per loro "微辣" (wēilà, leggermente piccante) è già molto forte per un palato italiano! Se non vuoi peperoncino, specifica sempre "完全不要辣，一点辣椒都不要" (assolutamente zero piccante, nemmeno un pezzetto di peperoncino).',
+      'A Shenzhen vivono molte persone originarie dello Hunan (湘菜 Xiāngcài) e del Sichuan (川菜 Chuāncài): il loro 微辣 (wēilà, “poco piccante”) può risultare molto forte per un palato italiano. Per evitare del tutto il peperoncino: “完全不要辣，一点辣椒都不要” (niente piccante, nemmeno un pezzetto di peperoncino).',
     examples: [
       {
         zh: '湖南菜太辣了，请做免辣。',
@@ -980,7 +980,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'ALLERTA ALLERGENI A SHENZHEN: nella cucina cantonese del Guangdong l’olio di arachidi spremuto a caldo ("花生油" huāshēngyóu) è l’olio tradizionale più pregiato e usato per saltare verdure e carni, e la pasta di arachidi ("花生酱") viene aggiunta spesso nelle salse per hotpot! Chiedi sempre anche dell’olio di cottura.',
+      'Allergeni: nella cucina cantonese l’olio di arachidi (花生油 huāshēngyóu) è molto usato per saltare verdure e carni, e la pasta di arachidi (花生酱) compare spesso nelle salse per hotpot. In caso di allergia conviene chiedere anche quale olio di cottura si usa.',
     examples: [
       {
         zh: '我对花生严重过敏，不能用花生油炒。',
@@ -1032,7 +1032,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'CONSIGLIO PRATICO DA CONSULENTE A SHENZHEN: nei ristoranti internazionali di Futian/Shekou capiscono "无麸质" (wú fūzhì, gluten-free), ma nelle cucine locali molti cuochi non conoscono il termine medico "麸质"! Spiega sempre concretamente: "不能吃小麦、面粉，也不能放普通酱油" (niente frumento, farina di grano, né salsa di soia normale, che è fermentata col grano!).',
+      'Nei ristoranti internazionali di Futian e Shekou di solito si capisce 无麸质 (wú fūzhì, “senza glutine”); in molte cucine locali il termine 麸质 è invece poco noto. Meglio elencare gli ingredienti: “不能吃小麦、面粉，也不能放普通酱油” (niente frumento né farina, né salsa di soia comune, che è fermentata con grano).',
     examples: [
       {
         zh: '我对麸质过敏，不能吃面粉和普通酱油。',
@@ -1084,7 +1084,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'La struttura sintattica obbligatoria è: "我对 [ALLERGENE] 过敏" (Wǒ duì [X] guòmǐn = Io verso [X] sono allergico). Utile sia in cucina (arachidi, crostacei, glutine) sia nell’hardware indossabile (nichel/silicone nei cinturini smartwatch: 皮肤过敏 pífū guòmǐn).',
+      'La struttura da usare è “我对 [allergene] 过敏” (Wǒ duì [X] guòmǐn, “sono allergico a X”). Serve in cucina (arachidi, crostacei, glutine) e con l’hardware indossabile, per esempio per le allergie cutanee ai cinturini (皮肤过敏 pífū guòmǐn).',
     examples: [
       {
         zh: '我朋友对海鲜过敏，虾和蟹都不能放。',
@@ -1136,7 +1136,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'A Shenzhen il piatto conviviale d’affari più celebre in assoluto è il "潮汕牛肉火锅" (Cháoshàn niúròu huǒguō, hotpot di manzo fresco tagliato a mano della regione Chaoshan nel Guangdong orientale, in brodo chiaro non piccante). Ricorda la pronuncia di 牛: /njou̯˧˥/ con la [o] interna e 肉 con /ɻ/ retroflessa non vibrante!',
+      'Il 潮汕牛肉火锅 (Cháoshàn niúròu huǒguō) è un hotpot di manzo fresco tagliato a mano, tipico della regione Chaoshan nel Guangdong orientale, in un brodo chiaro non piccante: a Shenzhen è molto usato per le cene d’affari. Pronuncia: in 牛 /njou̯˧˥/ si sente la [o] centrale; 肉 inizia con /ɻ/ retroflessa, senza vibrazione.',
     examples: [
       {
         zh: '晚上我们去吃潮汕牛肉火锅吧。',
@@ -1183,12 +1183,12 @@ export const lexicon: LexicalItem[] = [
         radicalMeaningIt: 'pesce',
         strokeCount: 14,
         semanticNoteIt:
-          'Unione di pesce (鱼) e agnello/ovino (羊): per gli antichi cinesi la combinazione suprema del gusto fresco e dell’umami!',
+          'Unione di pesce (鱼) e ovino (羊), spesso ricordata come l’abbinamento per eccellenza del sapore fresco.',
         phoneticComponent: null,
       },
     ],
     usageNoteIt:
-      'Nei ristoranti di pesce di Shekou, Nanshan e Yantian a Shenzhen si scelgono pesci, gamberi e molluschi vivi direttamente dalle vasche prima di indicare alla cucina il metodo di cottura (清蒸 al vapore, 白灼 sbollentati, 蒜蓉粉丝蒸 al vapore con aglio e vermicelli). Verifica sempre il prezzo al "斤" (jīn = 500 grammi)!',
+      'Nei ristoranti di pesce di Shekou, Nanshan e Yantian si scelgono pesci, gamberi e molluschi vivi dalle vasche e poi si indica la cottura: 清蒸 (al vapore), 白灼 (sbollentato), 蒜蓉粉丝蒸 (al vapore con aglio e vermicelli). Conviene confermare il prezzo al 斤 (jīn, 500 grammi).',
     examples: [
       {
         zh: '海鲜按斤算还是一份算？',
@@ -1240,7 +1240,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Base naturalmente priva di glutine della dieta del Sud della Cina (a differenza del Nord dove prevalgono pane al vapore 馒头 e noodles di grano). Nei ristoranti cantonesi di Shenzhen il riso bianco viene portato spesso a metà/fine pasto a meno che tu non dica subito "先上米饭" (xiān shàng mǐfàn = portate subito il riso)!',
+      'È la base senza glutine della cucina del Sud, mentre al Nord prevalgono pane al vapore (馒头) e spaghetti di grano. Nei ristoranti cantonesi il riso bianco arriva spesso a metà o a fine pasto: per averlo subito si dice “先上米饭” (xiān shàng mǐfàn).',
     examples: [
       {
         zh: '麻烦先上两碗米饭。',
@@ -1276,7 +1276,7 @@ export const lexicon: LexicalItem[] = [
         radicalMeaningIt: 'cibo',
         strokeCount: 7,
         semanticNoteIt:
-          'Radicale alimentare (饣) + bocca spalancata che sorseggia (欠): nel mandarino del Nord si usa 喝 (hē), ma nel Guangdong/Shenzhen 饮 (cantonese jam2) resta vivissimo!',
+          'Radicale alimentare (饣) + bocca spalancata che sorseggia (欠). Nel mandarino parlato comune si usa 喝 (hē); nel Guangdong 饮 (cantonese jam2) è ancora di uso quotidiano.',
         phoneticComponent: null,
       },
       {
@@ -1292,7 +1292,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Istituzione sociale e d’affari di Shenzhen e del Guangdong (detta anche "喝早茶" hē zǎochá): fornitori e clienti si incontrano spesso la mattina nei grandi saloni cantonesi davanti a tè Pu’er o Tieguanyin e cestini al vapore. Nota culturale: quando ti versano il tè, bussa due volte sul tavolo con indice e medio piegati per ringraziare in silenzio!',
+      'Abitudine conviviale e d’affari di Shenzhen e del Guangdong (detta anche 喝早茶 hē zǎochá): fornitori e clienti si incontrano spesso al mattino nelle grandi sale cantonesi, con tè Pu’er o Tieguanyin e cestini al vapore. Quando ti versano il tè, si ringrazia battendo due volte sul tavolo con indice e medio piegati.',
     examples: [
       {
         zh: '周日早上我们去福田饮茶谈合作。',
@@ -1344,7 +1344,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'A Shenzhen nel 95% dei ristoranti si ordina scansionando il QR code incollato all’angolo del tavolo ("扫码点菜" sǎomǎ diǎncài o "扫码点单") dentro la mini-app WeChat: se hai allergie, dopo aver inviato l’ordine sul telefono chiama SEMPRE a voce il cameriere ("服务员，备注一下过敏！" — "Cameriere, aggiunga una nota sull’allergia!")!',
+      'In molti ristoranti di Shenzhen si ordina dal telefono, inquadrando il codice QR sul tavolo (扫码点菜 sǎomǎ diǎncài o 扫码点单) con un mini-programma di WeChat. In caso di allergie, dopo l’invio dell’ordine conviene avvisare anche a voce: “服务员，备注一下过敏！” (“Cameriere, aggiunga una nota sull’allergia”).',
     examples: [
       {
         zh: '桌上扫码就可以点菜。',
@@ -1396,7 +1396,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Nato proprio tra Hong Kong, Guangzhou e Shenzhen dal cantonese "埋单" (maai4 daan1, "chiudere la comanda"), ha ormai soppiantato il formale "结账" (jiézhàng) in tutta la Cina. Nelle cene d’affari a Shenzhen chi invita paga sempre l’intero conto (spesso alzandosi con la scusa di andare alla cassa prima della fine della cena!).',
+      'Viene dal cantonese 埋单 (maai4 daan1, “chiudere il conto”) ed è oggi diffuso in tutta la Cina accanto al più formale 结账 (jiézhàng). Nelle cene d’affari di norma paga per intero chi invita, spesso alzandosi verso la cassa prima della fine del pasto.',
     examples: [
       {
         zh: '服务员，买单！可以开发票吗？',
@@ -1484,7 +1484,7 @@ export const lexicon: LexicalItem[] = [
         radicalMeaningIt: 'camminare',
         strokeCount: 7,
         semanticNoteIt:
-          'In mandarino significa "camminare/andarsene"; nelle comande del Guangdong ricalca il cantonese 走 (zau2) = "togliere, escludere un ingrediente"!',
+          'In mandarino significa “camminare, andarsene”; nelle comande del Guangdong ricalca il cantonese 走 (zau2), “togliere un ingrediente”.',
         phoneticComponent: null,
       },
       {
@@ -1500,7 +1500,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'CHICCA OPERATIVA DI SHENZHEN: nei chácāntīng (茶餐厅), nelle caffetterie e nelle cucine di Shenzhen il prefisso "走-" (letteralmente "far andar via") compare continuamente sugli scontrini delle comande al posto dello standard "不要 / 去": "走冰" = senza ghiaccio (= 去冰), "走葱" (zǒucōng) = senza cipollotto, "走香菜" = senza coriandolo, "走甜" = senza zucchero!',
+      'Nei chácāntīng (茶餐厅), nelle caffetterie e nelle cucine di Shenzhen il prefisso 走- (letteralmente “andar via”) compare spesso sulle comande al posto di 不要 o 去: 走冰 = senza ghiaccio (come 去冰), 走葱 (zǒucōng) = senza cipollotto, 走香菜 = senza coriandolo, 走甜 = senza zucchero.',
     examples: [
       {
         zh: '冻柠茶一杯，少甜走冰。',
@@ -1552,7 +1552,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Attenzione al falso amico: a Shenzhen "凉茶" NON significa semplicemente "tè freddo", ma un decotto medicinale tradizionale di erbe cantonesi (spesso servito tiepido o amaro nelle botteghe con grandi bricchi d’ottone, o dolce in lattina rossa 王老吉 Wánglǎojí) bevuto dopo cibi fritti (炸) o piccanti (辣) per spegnere il "calore interno" (上火 shànghuǒ)!',
+      'Falso amico: 凉茶 non è il “tè freddo”, ma un decotto tradizionale di erbe cantonesi, servito tiepido e amaro nelle botteghe (spesso da grandi bricchi di ottone) o dolce nella lattina rossa 王老吉 Wánglǎojí. Si beve dopo cibi fritti (炸) o piccanti (辣) per attenuare il “calore interno” (上火 shànghuǒ), un concetto della medicina tradizionale.',
     examples: [
       {
         zh: '吃了太多炸的东西容易上火，喝杯凉茶吧。',
@@ -1593,7 +1593,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Indispensabile in combinazione con 多少 ("多少钱？" = quanto costa?) e con 块 ("十块钱" = 10 yuan). Pronuncia la iniziale palatale aspirata /tɕʰ/ e la finale "-ian" innalzata a /jɛn/ ("tɕʰièn", non "ciàn"!).',
+      'Si usa con 多少 (“多少钱？” = quanto costa?) e con 块 (“十块钱” = 10 yuan). L’iniziale è la palatale aspirata /tɕʰ/; nella finale -ian la vocale si innalza (/jɛn/), quindi suona più vicina a “ien” che a “ian”.',
     examples: [
       {
         zh: '打样的钱以后大货可以退吗？',
@@ -1648,7 +1648,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Funziona sia come sostantivo ("发一份报价单" fā yí fèn bàojiàdān = inviare un foglio di preventivo) sia come verbo separabile ("给你报个实在价" = ti faccio una quotazione onesta). A Shenzhen chiedi sempre subito se il 报价 è EXW fabbrica (出厂价), FOB Yantian/Shekou, e se è 含税 (IVA inclusa) o 不含税!',
+      'Si usa come sostantivo (“发一份报价单” fā yí fèn bàojiàdān, inviare un preventivo) e come verbo separabile (“给你报个实在价”, ti faccio un prezzo onesto). A Shenzhen conviene chiarire subito se il 报价 è franco fabbrica (出厂价, EXW) o FOB Yantian/Shekou, e se è 含税 (IVA inclusa) o 不含税.',
     examples: [
       {
         zh: '请按五千件的数量给我报个出厂价。',
@@ -1785,7 +1785,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Regola aurea del sourcing a Shenzhen: non firmare mai la produzione di massa senza aver testato e sigillato un "封样" (fēngyàng = golden sample, campione controfirmato che fa fede per la qualità della partita intera)! A Huaqiangbei comprare 2-3 pezzi al banco si dice "拿样" (náyàng).',
+      'Prima di avviare la produzione di massa, prova il campione e fai sigillare un 封样 (fēngyàng, golden sample): è il riferimento controfirmato per la qualità dell’intera partita. A Huaqiangbei comprare 2–3 pezzi al banco si dice 拿样 (náyàng).',
     examples: [
       {
         zh: '大货品质必须跟确认的样品完全一样。',
@@ -1848,7 +1848,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Spesso abbreviato in "交期" (jiāoqī). Nota che a Shenzhen nella Cina continentale "期" è sempre 1° tono (qī /tɕʰi˥/, non 2° tono come a Taiwan). Controlla sempre che il lead time sia calcolato in giorni di calendario (自然日) o giorni lavorativi (工作日) dalla ricezione della caparra (收到定金后)!',
+      'Spesso abbreviato in 交期 (jiāoqī). Nella Cina continentale 期 si legge qī, al 1° tono (/tɕʰi˥/); a Taiwan si legge qí. Conviene specificare se il lead time è in giorni di calendario (自然日) o lavorativi (工作日) e che decorre dal ricevimento della caparra (收到定金后).',
     examples: [
       {
         zh: '收到定金后，交货期是二十个工作日。',
@@ -1900,7 +1900,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'ATTENZIONE MATEMATICA VITALE PER ITALIANI: in cinese lo sconto esprime LA PERCENTUALE CHE PAGHI, NON quella tolta! Quindi "打九折" (dǎ jiǔzhé = 9 decimi) significa 10% DI SCONTO (paghi il 90%); "八五折" (bāwǔzhé) = 15% di sconto (paghi l’85%); "七折" = 30% di sconto! Invertirlo in trattativa a Shenzhen costa carissimo!',
+      'In cinese lo sconto indica la percentuale che si paga, non quella tolta. 打九折 (dǎ jiǔzhé) significa pagare il 90%, cioè 10% di sconto; 八五折 (bāwǔzhé) = 15% di sconto; 七折 = 30% di sconto. In trattativa conviene ripetere il prezzo finale per evitare equivoci.',
     examples: [
       {
         zh: '量大有折扣吗？能不能打九五折？',
@@ -1977,7 +1977,7 @@ export const lexicon: LexicalItem[] = [
     tonePattern: [4, 1],
     domain: 'business',
     register: 'standard',
-    meaningIt: 'caparra confirmatoria (non rimborsabile)',
+    meaningIt: 'caparra confirmatoria',
     meaningEn: 'earnest money / non-refundable deposit',
     breakdown: [
       {
@@ -2004,7 +2004,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'DISTINZIONE LEGALE CRITICA IN CINA: "定金" (con 定 = fissare) e "订金" (con 订 = prenotare) si pronunciano IDENTICI (dìngjīn)! Ma per il Codice Civile cinese "定金" è una CAPARRA CONFIRMATORIA (se annulli perdi la somma; se la fabbrica è inadempiente deve restituire il doppio), mentre "订金" è un semplice acconto rimborsabile! Controlla sempre il carattere scritto nel contratto!',
+      '定金 (定, fissare) e 订金 (订, prenotare) si pronunciano allo stesso modo, dìngjīn, ma hanno effetti diversi. Per il Codice civile cinese il 定金 è una caparra confirmatoria: se rinunci la perdi, se è la fabbrica a non adempiere deve restituirne il doppio, e ha questo effetto solo fino al 20% del valore del contratto. Il 订金 non offre questa garanzia: è trattato come acconto e il rimborso dipende dagli accordi. Controlla quale carattere è scritto nel contratto.',
     examples: [
       {
         zh: '签合同后先付百分之三十定金，出货前付清尾款。',
@@ -2014,8 +2014,8 @@ export const lexicon: LexicalItem[] = [
       },
       {
         zh: '开模需要先收一半定金。',
-        pinyin: 'Kāimó xūyào xiān shōu yíbàn dìngjīn.',
-        ipa: '/kʰai̯˥ mo˧˥ ɕy˥ jɑu̯˥˩ ɕjɛn˥ ʂou̯˥ i˧˥ pan˥˩ tiŋ˥˩ tɕin˥/',
+        pinyin: 'Kāimú xūyào xiān shōu yíbàn dìngjīn.',
+        ipa: '/kʰai̯˥ mu˧˥ ɕy˥ jɑu̯˥˩ ɕjɛn˥ ʂou̯˥ i˧˥ pan˥˩ tiŋ˥˩ tɕin˥/',
         it: 'Per avviare lo stampo occorre incassare prima metà caparra.',
       },
     ],
@@ -2108,7 +2108,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'A Shenzhen quasi tutti i fornitori hardware quotano di default "不含税" (esclusa IVA)! Se esporti regolarmente con recupero IVA cinese (出口退税 chūkǒu tuìshuì), ti serve invece il prezzo "含13%增值税专票" (inclusivo di fattura IVA speciale al 13%), che di solito costa l’8%–11% in più rispetto al prezzo cash di mercato.',
+      'A Shenzhen molti fornitori di hardware quotano di default 不含税 (IVA esclusa). Se esporti con rimborso dell’IVA cinese (出口退税 chūkǒu tuìshuì) ti serve il prezzo 含13%增值税专票, cioè con fattura IVA speciale al 13%, di solito superiore dell’8–11% rispetto al prezzo senza fattura.',
     examples: [
       {
         zh: '含税价和不含税价差多少个点？',
@@ -2160,7 +2160,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'La parola regina nei grattacieli SEG Plaza e HQB di Huaqiangbei: attenzione però ai broker che dicono "有现货" quando in realtà devono farsi spedire i chip da un altro magazzino ("调货" diàohuò)! A Huaqiangbei distingui sempre "自己仓库真现货" (vero stock nel vostro magazzino, spedibile in 2 ore) da "订货 / 期货" (ordine con lead time).',
+      'Parola chiave al SEG Plaza e negli altri palazzi di Huaqiangbei (HQB). Alcuni intermediari dicono 有现货 anche quando devono farsi spedire i chip da un altro magazzino (调货 diàohuò): chiedi se si tratta di 自己仓库现货 (stock nel loro magazzino, spedibile in poche ore) o di 订货 / 期货 (ordine con lead time).',
     examples: [
       {
         zh: '这五千颗芯片是深圳本地现货，下午就能发。',
@@ -2212,7 +2212,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Verbo separabile (V-O): puoi inserire complementi in mezzo, ad esempio "发了三次货" (abbiamo spedito merce tre volte) o "发什么货". Per piccoli pacchi rapidi dentro Shenzhen si usa spesso un rider Huolala/Shansong ("叫个闪送发货", consegna in 45 minuti da Huaqiangbei alla fabbrica di Bao’an!).',
+      'È un verbo separabile (V-O) e ammette complementi in mezzo: “发了三次货” (abbiamo spedito tre volte), “发什么货” (che merce spedire). Per i piccoli pacchi urgenti dentro Shenzhen si usa spesso un corriere in giornata (Huolala o Shansong: “叫个闪送发货”), che tra Huaqiangbei e Bao’an consegna in genere in poche ore.',
     examples: [
       {
         zh: '尾款到账后当天安排发货。',
@@ -2264,7 +2264,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'In Cina un contratto aziendale ("采购合同" contratto d’acquisto) acquista piena forza probatoria solo quando reca il timbro rosso circolare ufficiale registrato dell’azienda ("公章" gōngzhāng o "合同专用章"), molto più vincolante della semplice firma autografa occidentale!',
+      'Nella pratica cinese un contratto aziendale (采购合同, contratto d’acquisto) si chiude con il timbro rosso registrato dell’azienda (公章 gōngzhāng o 合同专用章). Per il Codice civile bastano anche la firma o l’impronta, ma il timbro rende molto più facile dimostrare che è l’azienda a essersi impegnata: conviene sempre richiederlo.',
     examples: [
       {
         zh: '请盖好公章，把合同扫描件发给我。',
@@ -2352,13 +2352,13 @@ export const lexicon: LexicalItem[] = [
         radicalMeaningIt: 'persona',
         strokeCount: 9,
         semanticNoteIt:
-          'CARATTERE POLIFONO (多音字): in 方便 (fāngbiàn, comodo) si legge biàn /pjɛn˥˩/, ma in 便宜 (economico) si legge obbligatoriamente pián /pʰjɛn˧˥/ aspirato!',
+          'Carattere polifono (多音字): in 方便 (fāngbiàn, comodo) si legge biàn /pjɛn˥˩/; in 便宜 (economico) si legge pián /pʰjɛn˧˥/.',
         phoneticComponent: null,
       },
       {
         char: '宜',
         pinyin: 'yi',
-        ipa: '/i˧˥/',
+        ipa: '/i/',
         radical: '宀',
         radicalMeaningIt: 'tetto',
         strokeCount: 8,
@@ -2368,7 +2368,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Attenzione alla pronuncia di 便: qui è "pián" con forte aspirazione /pʰ/ e 2° tono! In trattativa con fabbriche serie di Shenzhen evita di dire solo "太贵了，便宜一点" (troppo caro, fammi meno): lega sempre la richiesta di riduzione a un vantaggio concreto per il fornitore (ordini ricorrenti 长期合作, pagamento rapido, quantità maggiore).',
+      'In 便宜 il carattere 便 si legge pián (2° tono, iniziale aspirata /pʰ/). Con le fabbriche di Shenzhen, oltre a “太贵了，便宜一点” (è troppo caro, venga un po’ incontro), aiuta legare la richiesta a un vantaggio concreto per il fornitore: collaborazione a lungo termine (长期合作), pagamento rapido, quantità maggiore.',
     examples: [
       {
         zh: '我们是长期合作，单价再便宜一点吧。',
@@ -2424,7 +2424,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Nota il sandhi 3°+3°: zhǔbǎn si pronuncia /ʈʂu˧˥ pan˨˩˦/ ("zhúbǎn")! Nei laboratori hardware di Nanshan e Bao’an distingui bene tra "裸板 / 光板" (luǒbǎn / guāngbǎn = bare PCB nudo non popolato) e "PCBA主板" (scheda madre già assemblata con componenti SMT/DIP).',
+      'Sandhi 3°+3°: zhǔbǎn si pronuncia /ʈʂu˧˥ pan˨˩˦/, come “zhúbǎn”. Nei laboratori hardware di Nanshan e Bao’an si distingue tra 裸板 / 光板 (luǒbǎn / guāngbǎn, PCB nudo) e PCBA主板 (scheda assemblata con componenti SMT/DIP).',
     examples: [
       {
         zh: '这块四层主板已经完成SMT贴片测试。',
@@ -2476,7 +2476,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'A Huaqiangbei i chip si contano con il classificatore "颗" (kē = chicco/granello, es. "五千颗芯片") oppure "片" (piàn), o a bobine intere per macchine pick-and-place ("一整盘" yì zhěng pán = full reel). Chiedi sempre "原装正品" (yuánzhuāng zhèngpǐn = originale nuovo di fabbrica in confezione sigillata) e il Date Code ("批号/年份")!',
+      'A Huaqiangbei i chip si contano con 颗 (kē, es. 五千颗芯片) o 片 (piàn); per le macchine pick-and-place si ordinano a bobina intera (一整盘 yì zhěng pán). Conviene chiedere 原装正品 (yuánzhuāng zhèngpǐn, originale in confezione sigillata) e il codice di lotto con la data (批号 / 年份).',
     examples: [
       {
         zh: '这颗蓝牙芯片必须保证全新原装正品。',
@@ -2534,12 +2534,12 @@ export const lexicon: LexicalItem[] = [
         radicalMeaningIt: 'bocca / parola',
         strokeCount: 16,
         semanticNoteIt:
-          ' Cane da guardia (犬) al centro di quattro vasi/recipienti (口×4): "dispositivo, apparato tecnico".',
+          'Cane da guardia (犬) al centro di quattro vasi o recipienti (口×4): “dispositivo, apparato tecnico”.',
         phoneticComponent: null,
       },
     ],
     usageNoteIt:
-      'Esercizio fonetico perfetto in tre sillabe: inizia con una retroflessa aspirata ("chuán" /ʈʂʰwan˧˥/), passa a una velare sorda in mezzo terzo tono ("gǎn" /kan˨˩/) e chiude con una palatale aspirata ("qì" /tɕʰi˥˩/). Copre sensori di temperatura (温度传感器), ottici, IMU e LiDAR (ecosistema robotica/droni di Shenzhen Nanshan).',
+      'Buon esercizio di pronuncia in tre sillabe: chuán (/ʈʂʰwan˧˥/) ha una retroflessa aspirata, gǎn (/kan˨˩/) una velare non aspirata in mezzo terzo tono, qì (/tɕʰi˥˩/) una palatale aspirata. La parola copre sensori di temperatura (温度传感器), ottici, IMU e LiDAR, comuni nella robotica e nei droni di Nanshan.',
     examples: [
       {
         zh: '这个温湿度传感器的精度是多少？',
@@ -2591,7 +2591,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Shenzhen (patria di BYD e di centinaia di pack-maker a Longhua e Dongguan) è la capitale mondiale delle batterie. Per l’export aereo/marittimo da Shenzhen o Hong Kong verifica SEMPRE prima dell’ordine che la batteria abbia già le certificazioni di trasporto "UN38.3" e "MSDS", altrimenti la dogana blocca l’intero lotto!',
+      'A Shenzhen e nella vicina Dongguan si concentrano molti produttori di batterie e assemblatori di pacchi (tra cui BYD, con sede a Shenzhen). Per l’export aereo o marittimo da Shenzhen o Hong Kong controlla prima dell’ordine che la batteria abbia il rapporto di prova UN38.3 e la scheda di sicurezza (MSDS): senza documenti la spedizione può essere fermata.',
     examples: [
       {
         zh: '这块电池的容量是五千毫安时。',
@@ -2627,7 +2627,7 @@ export const lexicon: LexicalItem[] = [
         radicalMeaningIt: 'metallo',
         strokeCount: 12,
         semanticNoteIt:
-          'Esempio cristallino della tavola periodica cinese: radicale del metallo solido (钅) + componente fonetica 里 (lǐ) = elemento chimico Litio (Li)!',
+          'Esempio chiaro di nomenclatura chimica: radicale del metallo (钅) + componente fonetica 里 (lǐ) = litio (Li).',
         phoneticComponent: '里',
       },
       {
@@ -2695,7 +2695,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Nelle fabbriche di Shenzhen e Dongguan il flusso 质检 usa quotidianamente sigle ibride sino-inglesi: "IQC来料质检" (controllo componenti in ingresso), "IPQC巡检" (controllo durante l’assemblaggio), "全检" (quánjiǎn = 100% inspection pezzo per pezzo) vs "抽检" (chōujiǎn = controllo a campione AQL prima del saldo!).',
+      'Nelle fabbriche di Shenzhen e Dongguan il 质检 usa sigle miste: IQC来料质检 (controllo dei componenti in ingresso), IPQC巡检 (controllo durante l’assemblaggio), 全检 (quánjiǎn, ispezione di ogni pezzo) e 抽检 (chōujiǎn, controllo a campione secondo AQL, di solito prima del saldo).',
     examples: [
       {
         zh: '出货前我们要派第三方去工厂做质检。',
@@ -2731,7 +2731,7 @@ export const lexicon: LexicalItem[] = [
         radicalMeaningIt: 'uno / tratto orizzontale',
         strokeCount: 4,
         semanticNoteIt:
-          'Negazione (qui davanti a 2° tono mantiene il 4° tono pieno /pu˥˩/!).',
+          'Negazione; davanti a 良 (2° tono) mantiene il 4° tono pieno /pu˥˩/.',
         phoneticComponent: null,
       },
       {
@@ -2758,7 +2758,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Sulle linee d’assemblaggio di Shenzhen vedrai sempre due cestini colorati: verde "良品 / OK" e rosso "不良品 / NG" (No Good)! Concorda sempre a contratto il tetto massimo di "不良率" (bùliánglǜ = defect rate, es. < 0.3%) e la clausola di sostituzione gratuita 1:1 ("备品" bèipǐn = pezzi di scorta gratuiti inclusi nel lotto, spesso 0.5%–1%).',
+      'Sulle linee di assemblaggio si usano spesso due contenitori: verde per 良品 (OK) e rosso per 不良品 (NG, “no good”). Conviene fissare nel contratto il tasso massimo di difettosità (不良率 bùliánglǜ, per esempio < 0,3%) e la sostituzione gratuita uno a uno, spesso tramite pezzi di scorta (备品 bèipǐn, in genere 0,5–1% del lotto).',
     examples: [
       {
         zh: '质检发现了十二个不良品，需要返工。',
@@ -2810,7 +2810,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Il superpotere dell’ecosistema hardware di Shenzhen ("Shenzhen Speed"): inviando i file Gerber la mattina per un "PCB打样" o uno chassis "CNC手板打样" (prototipo meccanico fresato dal pieno), puoi avere le schede fisiche sulla scrivania a Nanshan entro 24–48 ore!',
+      'È uno dei punti di forza dell’ecosistema hardware di Shenzhen: inviando al mattino i file Gerber per un PCB打样, o il modello per un CNC手板打样 (prototipo meccanico fresato), nei casi semplici si ricevono i pezzi a Nanshan in 24–48 ore.',
     examples: [
       {
         zh: 'Gerber文件发过去了，先安排二十片PCB打样。',
@@ -2820,8 +2820,8 @@ export const lexicon: LexicalItem[] = [
       },
       {
         zh: '外壳先做3D打印打样，确认结构后再开模。',
-        pinyin: 'Wàiké xiān zuò 3D dǎyìn dǎyàng, quèrèn jiégòu hòu zài kāimó.',
-        ipa: '/wai̯˥˩ kʰɤ˧˥ ɕjɛn˥ tswo˥˩ san ti ta˧˥ in˥˩ ta˨˩ jɑŋ˥˩ | tɕʰɥɛ˥˩ ɻən˥˩ tɕjɛ˧˥ kou̯˥˩ xou̯˥˩ tsai̯˥˩ kʰai̯˥ mo˧˥/',
+        pinyin: 'Wàiké xiān zuò 3D dǎyìn dǎyàng, quèrèn jiégòu hòu zài kāimú.',
+        ipa: '/wai̯˥˩ kʰɤ˧˥ ɕjɛn˥ tswo˥˩ san ti ta˧˥ in˥˩ ta˨˩ jɑŋ˥˩ | tɕʰɥɛ˥˩ ɻən˥˩ tɕjɛ˧˥ kou̯˥˩ xou̯˥˩ tsai̯˥˩ kʰai̯˥ mu˧˥/',
         it: 'Per la scocca facciamo prima un prototipo in stampa 3D; una volta validata la meccanica apriremo lo stampo.',
       },
     ],
@@ -2829,9 +2829,9 @@ export const lexicon: LexicalItem[] = [
   {
     id: 'tech-kaimo',
     simplified: '开模',
-    pinyin: 'kāimó',
-    pinyinNumeric: 'kai1mo2',
-    ipaStrict: '/kʰai̯˥ mo˧˥/',
+    pinyin: 'kāimú',
+    pinyinNumeric: 'kai1mu2',
+    ipaStrict: '/kʰai̯˥ mu˧˥/',
     tonePattern: [1, 2],
     domain: 'tech',
     register: 'tech-hybrid',
@@ -2851,29 +2851,29 @@ export const lexicon: LexicalItem[] = [
       },
       {
         char: '模',
-        pinyin: 'mó',
-        ipa: '/mo˧˥/',
+        pinyin: 'mú',
+        ipa: '/mu˧˥/',
         radical: '木',
         radicalMeaningIt: 'legno / albero',
         strokeCount: 14,
         semanticNoteIt:
-          'Matrice/forma (木) + componente fonetica 莫 (mò): in 模具 (mújù, stampo d’acciaio) si legge formalmente mú, ma nel verbo di fabbrica 开模 a Shenzhen tutti dicono kāimó /kʰai̯˥ mo˧˥/ (o kāimú)!',
+          'Legno (木) + componente fonetica 莫 (mò). Nel senso di “stampo” si legge mú (模具 mújù, 开模 kāimú); nel senso di “modello” si legge mó (模型 móxíng).',
         phoneticComponent: '莫',
       },
     ],
     usageNoteIt:
-      'Spartiacque finanziario di ogni progetto hardware tra Shenzhen e Dongguan: "公模" (gōngmó = stampo pubblico già esistente della fabbrica, zero costi tooling e MOQ basso) vs "私模 / 开新模" (sīmó = stampo esclusivo proprietario in acciaio, costo da 15.000 a 100.000+ RMB e 25–35 giorni prima del primo test di stampata "T1试模"!).',
+      'È il principale spartiacque di costo di un progetto hardware tra Shenzhen e Dongguan. 公模 (gōngmú) è uno stampo già esistente della fabbrica, senza costi di attrezzaggio e con MOQ basso; 私模 / 开新模 (sīmú) è uno stampo esclusivo in acciaio, da circa 15.000 a oltre 100.000 RMB, con 25–35 giorni prima della prima prova (T1试模). In fabbrica si sente spesso “kāimó”, ma per “stampo” la lettura standard di 模 è mú.',
     examples: [
       {
         zh: '这款产品是用公模还是需要重新开模？',
-        pinyin: 'Zhè kuǎn chǎnpǐn shì yòng gōngmó háishi xūyào chóngxīn kāimó?',
-        ipa: '/ʈʂɤ˥˩ kʰwan˨˩ ʈʂʰan˧˥ pʰin˨˩ ʂʅ˥˩ jʊŋ˥˩ kʊŋ˥ mo˧˥ xai̯˧˥ ʂʅ ɕy˥ jɑu̯˥˩ ʈʂʰʊŋ˧˥ ɕin˥ kʰai̯˥ mo˧˥/',
+        pinyin: 'Zhè kuǎn chǎnpǐn shì yòng gōngmú háishi xūyào chóngxīn kāimú?',
+        ipa: '/ʈʂɤ˥˩ kʰwan˨˩ ʈʂʰan˧˥ pʰin˨˩ ʂʅ˥˩ jʊŋ˥˩ kʊŋ˥ mu˧˥ xai̯˧˥ ʂʅ ɕy˥ jɑu̯˥˩ ʈʂʰʊŋ˧˥ ɕin˥ kʰai̯˥ mu˧˥/',
         it: 'Questo prodotto utilizza uno stampo pubblico esistente o richiede l’apertura di un nuovo stampo?',
       },
       {
         zh: '模具费三万块，开模周期二十五天。',
-        pinyin: 'Mújùfèi sānwàn kuài, kāimó zhōuqī èrshíwǔ tiān.',
-        ipa: '/mu˧˥ tɕy˥˩ fei̯˥˩ san˥ wan˥˩ kʰwai̯˥˩ | kʰai̯˥ mo˧˥ ʈʂou̯˥ tɕʰi˥ ɚ˥˩ ʂʅ˧˥ u˨˩ tʰjɛn˥/',
+        pinyin: 'Mújùfèi sānwàn kuài, kāimú zhōuqī èrshíwǔ tiān.',
+        ipa: '/mu˧˥ tɕy˥˩ fei̯˥˩ san˥ wan˥˩ kʰwai̯˥˩ | kʰai̯˥ mu˧˥ ʈʂou̯˥ tɕʰi˥ ɚ˥˩ ʂʅ˧˥ u˨˩ tʰjɛn˥/',
         it: 'Il costo dello stampo è di trentamila yuan, con un ciclo di realizzazione tooling di venticinque giorni.',
       },
     ],
@@ -2914,7 +2914,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Tappa finale del ciclo industriale hardware a Shenzhen dopo EVT (verifica ingegneristica), DVT (verifica design) e PVT ("小批量试产" xiǎo pīliàng shìchǎn = pilot run di pre-serie da 100–300 pezzi per tarare la linea prima del 量产!).',
+      'È l’ultima fase del ciclo hardware, dopo EVT (verifica ingegneristica), DVT (verifica del progetto) e PVT (小批量试产 xiǎo pīliàng shìchǎn): una pre-serie di 100–300 pezzi per mettere a punto la linea prima del 量产.',
     examples: [
       {
         zh: '小批量试产没问题的话，下个月正式量产。',
@@ -2966,7 +2966,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'GERGO PURO DI HUAQIANGBEI: sulle insegne dei banchi al 2° e 3° piano di Huaqiang Electronic World leggerai ovunque "一站式BOM配单" (yízhànshì BOM pèidān = one-stop BOM kitting). Tu mandi il foglio Excel con 80 righe di resistenze, condensatori, quarzi e IC, e il fornitore ti prepara l’intero kit etichettato pronto per la fabbrica SMT!',
+      'È un termine d’uso comune a Huaqiangbei: ai banchi del 2° e 3° piano di Huaqiang Electronic World si legge spesso 一站式BOM配单 (yízhànshì BOM pèidān, kitting completo della distinta). Invii il foglio con le righe di resistenze, condensatori, quarzi e circuiti integrati e il fornitore prepara il kit etichettato per la linea SMT.',
     examples: [
       {
         zh: '我把BOM表发给你，帮我一站式配单报价。',
@@ -3018,7 +3018,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Nelle fabbriche PCBA di Shenzhen il costo di assemblaggio "SMT贴片加工" viene quotato "a punto di saldatura" ("按焊点算" àn hàndiǎn suàn, spesso pochi millesimi di yuan a pin, con una tariffa minima di setup linea "开机费" kāijīfèi da 300–800 RMB per i piccoli lotti!).',
+      'Nelle fabbriche PCBA di Shenzhen la lavorazione SMT (SMT贴片加工) si quota spesso a punto di saldatura (按焊点算 àn hàndiǎn suàn): pochi millesimi di yuan a punto, più una quota di avviamento linea (开机费 kāijīfèi) di 300–800 RMB per i piccoli lotti.',
     examples: [
       {
         zh: '这批主板在宝安的SMT贴片厂加工。',
@@ -3070,7 +3070,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'In italiano distinguiamo "saldatura a stagno" (soldering) e "saldatura autogena" (welding), mentre il cinese usa "焊接" per entrambe! Nei report di 质检 (QC) su PCBA i due difetti classici da conoscere sono "虚焊" (xūhàn = saldatura fredda/falso contatto) e "连锡" (liánxī = ponte/corto di stagno tra due pin)!',
+      '焊接 copre sia la saldatura elettronica a stagno (soldering) sia la saldatura per fusione dei metalli (welding). Nei rapporti di controllo qualità (质检) sulle PCBA ricorrono due difetti: 虚焊 (xūhàn, saldatura fredda o falso contatto) e 连锡 (liánxī, ponte di stagno tra due piedini).',
     examples: [
       {
         zh: '这几个不良品是因为芯片引脚虚焊。',
@@ -3122,7 +3122,7 @@ export const lexicon: LexicalItem[] = [
       },
     ],
     usageNoteIt:
-      'Termine ponte perfetto tra gli ingegneri hardware e firmware/software di Shenzhen Nanshan: indica sia la porta fisica sulla scheda ("充电接口" porta di ricarica, "I2C/UART接口" bus per il sensore) sia l’endpoint software ("调一下API接口" = testiamo l’interfaccia API)!',
+      'Serve sia a chi lavora sull’hardware sia a chi sviluppa software a Nanshan: indica la porta fisica sulla scheda (充电接口, porta di ricarica; I2C/UART接口, bus per un sensore) e l’interfaccia software (“调一下API接口”, proviamo la chiamata all’API).',
     examples: [
       {
         zh: '主板上预留了一个传感器I2C接口。',

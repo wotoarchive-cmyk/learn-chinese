@@ -77,7 +77,8 @@ export function PhoneticsLab() {
             </p>
             <h1 className="font-ipa text-3xl font-bold leading-tight text-ink">Laboratorio fonetico</h1>
           </div>
-          {speech.supported && (
+          {/* Solo «Sibilanti» usa questa velocità: le altre schede hanno i due pulsanti accanto a ogni voce. */}
+          {speech.supported && tab === 'contrast' && (
             <div role="radiogroup" aria-label="Velocità della voce" className="flex rounded-full border border-line bg-surface p-0.5">
               {([0.7, 1] as const).map((r) => (
                 <button
@@ -86,7 +87,7 @@ export function PhoneticsLab() {
                   role="radio"
                   aria-checked={rate === r}
                   onClick={() => setRate(r)}
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
+                  className={`inline-flex min-h-10 items-center gap-1 rounded-full px-3 text-xs font-bold ${
                     rate === r ? 'bg-accent text-surface' : 'text-ink'
                   }`}
                 >
@@ -102,7 +103,7 @@ export function PhoneticsLab() {
             Questo browser non supporta la sintesi vocale: trascrizioni e regole restano consultabili.
           </p>
         )}
-        {speech.supported && !speech.voice && (
+        {speech.status === 'no-voice' && (
           <p className="mt-3 rounded-lg border border-line px-3 py-2 text-sm text-muted">
             Nessuna voce cinese installata. Aggiungila dalle impostazioni di sintesi vocale del sistema
             (lingua «Cinese, Cina continentale») per sentire la pronuncia corretta.

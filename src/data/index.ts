@@ -14,3 +14,16 @@ export {
   type LessonDialogueTurn,
   type LessonUnit,
 } from './lessons';
+export {
+  businessDialogues,
+  DIALOGUES,
+  dialogues,
+  foodDialogues,
+  getDialoguesBySector,
+  techDialogues,
+} from './dialogues';
+export type {
+  DialogueLine,
+  DialogueScenario,
+  DialogueSector,
+} from '../types/curriculum';

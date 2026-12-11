@@ -43,6 +43,40 @@ export function pickChineseVoice(voices: readonly SpeechSynthesisVoice[]): Speec
   );
 }
 
+/** Attesa massima della lista voci prima di dichiarare che quella cinese manca. */
+export const VOICES_TIMEOUT_MS = 2000;
+
+export interface VoiceSource {
+  getVoices(): SpeechSynthesisVoice[];
+  addEventListener(type: 'voiceschanged', listener: () => void): void;
+  removeEventListener(type: 'voiceschanged', listener: () => void): void;
+}
+
+/**
+ * Cerca la voce cinese e segue gli aggiornamenti della lista. Le voci arrivano
+ * in modo asincrono: finché la lista è vuota non si conclude nulla, ma se resta
+ * vuota la voce va considerata assente. Restituisce la funzione di pulizia.
+ */
+export function watchVoices(
+  synth: VoiceSource,
+  onChange: (voice: SpeechSynthesisVoice | null, status: 'ready' | 'no-voice') => void,
+): () => void {
+  const report = () => {
+    const picked = pickChineseVoice(synth.getVoices());
+    onChange(picked, picked ? 'ready' : 'no-voice');
+  };
+  const update = () => {
+    if (synth.getVoices().length > 0) report();
+  };
+  const timer = setTimeout(report, VOICES_TIMEOUT_MS);
+  update();
+  synth.addEventListener('voiceschanged', update);
+  return () => {
+    clearTimeout(timer);
+    synth.removeEventListener('voiceschanged', update);
+  };
+}
+
 /** Dopo quanto, senza `onstart`, si interroga direttamente il motore vocale. */
 export const START_FALLBACK_MS = 1500;
 /** Dopo quanto si rinuncia a un audio che resta in coda senza partire. */
@@ -111,18 +145,12 @@ export function useSpeech(): SpeechApi {
   useEffect(() => {
     if (!hasSpeechApi) return;
     const synth = window.speechSynthesis;
-    const update = () => {
-      const voices = synth.getVoices();
-      // Lista vuota = voci non ancora caricate: aspetta `voiceschanged`.
-      if (voices.length === 0) return;
-      const picked = pickChineseVoice(voices);
+    const unwatch = watchVoices(synth, (picked, next) => {
       setVoice(picked);
-      setStatus(picked ? 'ready' : 'no-voice');
-    };
-    update();
-    synth.addEventListener('voiceschanged', update);
+      setStatus(next);
+    });
     return () => {
-      synth.removeEventListener('voiceschanged', update);
+      unwatch();
       finishCurrent?.();
       synth.cancel();
     };

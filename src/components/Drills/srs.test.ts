@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
+  SRS_BACKUP_FORMAT,
   buildDailyQueue,
+  buildSrsBackupFilename,
   computeNextSrsCard,
   createInitialCard,
+  parseSrsBackup,
+  serializeSrsBackup,
   srsCardKey,
   type SrsCard,
+  type SrsStoreState,
 } from '../../hooks/useSRS';
 import type { LexicalItem, Phoneme } from '../../types/curriculum';
 import {
@@ -320,4 +325,127 @@ describe('drillGenerators', () => {
     expect(card?.lapses).toBe(10);
   });
 });
+
+describe('SRS JSON backup export/import', () => {
+  const fixedNow = new Date(2026, 11, 11, 10, 0, 0).getTime();
+
+  function buildSampleStore(): SrsStoreState {
+    const c1 = computeNextSrsCard(
+      null,
+      {
+        itemId: 'biz-baojia',
+        itemKind: 'lexical',
+        domain: 'business',
+        isCorrect: true,
+        responseTimeMs: 2100,
+      },
+      fixedNow,
+    );
+    const c2 = computeNextSrsCard(
+      null,
+      {
+        itemId: 'ini-zh',
+        itemKind: 'phoneme',
+        domain: 'core',
+        isCorrect: false,
+        errorKind: 'phoneme',
+      },
+      fixedNow,
+    );
+    return {
+      version: 1,
+      cards: {
+        [srsCardKey('lexical', 'biz-baojia')]: c1,
+        [srsCardKey('phoneme', 'ini-zh')]: c2,
+      },
+      dailyGoal: 20,
+      reviewedTodayDate: '2026-12-11',
+      reviewedTodayKeys: [
+        srsCardKey('lexical', 'biz-baojia'),
+        srsCardKey('phoneme', 'ini-zh'),
+      ],
+      streakDays: 4,
+      lastActiveDate: '2026-12-11',
+    };
+  }
+
+  it('esporta e reimporta fedelmente un backup JSON con busta valida', () => {
+    const original = buildSampleStore();
+    const json = serializeSrsBackup(original, fixedNow);
+    expect(buildSrsBackupFilename(fixedNow)).toBe('hanyu-lab-srs-backup-2026-12-11.json');
+
+    const parsed = parseSrsBackup(json, 15, fixedNow);
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+
+    expect(parsed.importedCardsCount).toBe(2);
+    expect(parsed.exportedAt).toBe(new Date(fixedNow).toISOString());
+    expect(parsed.store.dailyGoal).toBe(20);
+    expect(parsed.store.streakDays).toBe(4);
+    expect(parsed.store.reviewedTodayKeys).toHaveLength(2);
+    expect(parsed.store.cards['lexical:biz-baojia']?.totalCorrect).toBe(1);
+    expect(parsed.store.cards['phoneme:ini-zh']?.errors.phoneme).toBe(1);
+  });
+
+  it('accetta anche uno snapshot diretto SrsStoreState v1 e normalizza chiavi e mastery', () => {
+    const rawStore = buildSampleStore();
+    const miskeyed = {
+      ...rawStore,
+      cards: {
+        'chiave-errata': rawStore.cards['lexical:biz-baojia'],
+      },
+    };
+    const result = parseSrsBackup(JSON.stringify(miskeyed), 15, fixedNow);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+
+    expect(result.exportedAt).toBeNull();
+    expect(result.store.cards['lexical:biz-baojia']).toBeDefined();
+    expect(result.store.cards['chiave-errata']).toBeUndefined();
+  });
+
+  it('rifiuta JSON malformati, formati estranei o schede corrotte senza eccezioni', () => {
+    expect(parseSrsBackup('', 15, fixedNow).ok).toBe(false);
+    expect(parseSrsBackup('{non valido', 15, fixedNow).ok).toBe(false);
+    expect(parseSrsBackup('[]', 15, fixedNow).ok).toBe(false);
+    expect(
+      parseSrsBackup(
+        JSON.stringify({ format: 'altro-formato', version: 1, store: { version: 1, cards: {} } }),
+        15,
+        fixedNow,
+      ).ok,
+    ).toBe(false);
+    expect(
+      parseSrsBackup(
+        JSON.stringify({ format: SRS_BACKUP_FORMAT, version: 2, store: { version: 1, cards: {} } }),
+        15,
+        fixedNow,
+      ).ok,
+    ).toBe(false);
+
+    // Scheda corrotta: totalCorrect > totalReviews
+    const base = buildSampleStore();
+    const broken = {
+      format: SRS_BACKUP_FORMAT,
+      version: 1,
+      exportedAt: new Date(fixedNow).toISOString(),
+      store: {
+        ...base,
+        cards: {
+          'lexical:biz-baojia': {
+            ...base.cards['lexical:biz-baojia'],
+            totalReviews: 1,
+            totalCorrect: 5,
+          },
+        },
+      },
+    };
+    const res = parseSrsBackup(JSON.stringify(broken), 15, fixedNow);
+    expect(res.ok).toBe(false);
+    if (!res.ok) {
+      expect(res.error).toContain('biz-baojia');
+    }
+  });
+});
+
 

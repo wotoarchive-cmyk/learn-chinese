@@ -302,3 +302,57 @@ export type DrillExercise =
 
 /** Discriminante degli esercizi. */
 export type DrillKind = DrillExercise['kind'];
+
+/* ------------------------------------------------------------------ */
+/* Mini-dialoghi e scenari operativi di Shenzhen                       */
+/* ------------------------------------------------------------------ */
+
+/** Settori applicativi coperti dai dialoghi operativi di Shenzhen. */
+export type DialogueSector = Exclude<Domain, 'core'>;
+
+/** Singola battuta di un mini-dialogo contestualizzato a Shenzhen. */
+export interface DialogueLine {
+  /** Identificativo stabile della battuta, es. `dlg-food-01-l1`. */
+  id: string;
+  /** Nome o appellativo del parlante, es. `Cliente`, `服务员 (Fúwùyuán)`. */
+  speaker: string;
+  /** Ruolo operativo del parlante in italiano, es. `Cameriera di sala`. */
+  roleIt: string;
+  /** Frase in caratteri cinesi semplificati. */
+  simplified: string;
+  /** Trascrizione Pinyin con diacritici tonali. */
+  pinyin: string;
+  /** Trascrizione IPA stretta tra slash con lettere tonali di Chao e sandhi di superficie. */
+  ipaStrict: string;
+  /** Traduzione naturale in italiano. */
+  translationIt: string;
+  /** Nota contestuale sull'uso reale, pragmatica o registro a Shenzhen. */
+  contextNoteIt: string;
+  /** Riferimenti (`LexicalItem.id`) alle voci di `src/data/lexicon.ts` presenti nella battuta. */
+  lexicalItemIds: readonly string[];
+}
+
+/** Scenario dialogico completo per principianti nei tre settori chiave di Shenzhen. */
+export interface DialogueScenario {
+  /** Identificativo stabile dello scenario, es. `dlg-food-allergens-cooking`. */
+  id: string;
+  /** Settore operativo (`food` | `business` | `tech`). */
+  domain: DialogueSector;
+  /** Livello progressivo (1 = base immediata da zero, 2 = elementare operativo, 3 = trattativa/linea). */
+  difficulty: DifficultyLevel;
+  /** Registro prevalente dello scambio. */
+  register: Register;
+  /** Titolo descrittivo in italiano. */
+  titleIt: string;
+  /** Ambientazione geografica e operativa reale a Shenzhen (distretto, mercato, fabbrica, locale). */
+  locationIt: string;
+  /** Breve introduzione alla situazione e all'obiettivo comunicativo. */
+  summaryIt: string;
+  /** Sintesi culturale o linguistica locale (es. substrato cantonese, prassi Huaqiangbei/Bao'an). */
+  localPracticeNoteIt: string;
+  /** Tutte le voci di `src/data/lexicon.ts` (`LexicalItem.id`) messe in pratica nello scenario. */
+  lexicalItemIds: readonly string[];
+  /** Sequenza ordinata delle battute del dialogo. */
+  lines: readonly DialogueLine[];
+}
+

@@ -5,12 +5,13 @@ import type { Domain } from '../../types/curriculum';
 import { EntryDetail } from './EntryDetail';
 import { DOMAINS, Seal } from './Seal';
 import { ToneText, formatIpa } from './ToneText';
+import { QUICK_RADICALS, hasRadical, listRadicals, matchRadicals, radicalKey } from './radicals';
 import { buildIndex, searchEntries } from './search';
 import { useSpeech } from '../../hooks/useSpeech';
 import './dictionary.css';
 
 const READING_KEY = 'dictionary.readingMode';
-const EXAMPLES = ['报价', 'baojia', 'bao4jia4', 'bàojià', 'preventivo', 'sample'];
+const EXAMPLES = ['报价', '钅', 'baojia', 'bao4jia4', 'bàojià', 'preventivo', 'sample'];
 
 function loadReadingMode(): boolean {
   try {
@@ -33,23 +34,20 @@ export function Dictionary() {
 
   const index = useMemo(() => buildIndex(lexicon), []);
 
-  const radicals = useMemo(() => {
-    const found = new Map<string, { meaning: string; count: number }>();
-    for (const item of lexicon) {
-      const unique = new Map(item.breakdown.map((part) => [part.radical, part.radicalMeaningIt]));
-      for (const [key, meaning] of unique) {
-        found.set(key, { meaning, count: (found.get(key)?.count ?? 0) + 1 });
-      }
-    }
-    return [...found].sort((a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0], 'zh'));
-  }, []);
+  const radicals = useMemo(() => listRadicals(lexicon), []);
+  const quickRadicals = QUICK_RADICALS.flatMap(
+    (key) => radicals.find((family) => family.key === key) ?? [],
+  );
+  const activeRadical = radicals.find((family) => family.key === radical);
+  // Il segno o il significato scritto nella ricerca: lo spieghiamo subito sotto.
+  const radicalHits = matchRadicals(radicals, deferredQuery).filter((f) => f.key !== radical);
 
   const results = useMemo(
     () =>
       searchEntries(index, deferredQuery).filter(
         (item) =>
           (domain === 'all' || item.domain === domain) &&
-          (radical === null || item.breakdown.some((part) => part.radical === radical)),
+          (radical === null || hasRadical(item, radical)),
       ),
     [index, deferredQuery, domain, radical],
   );
@@ -79,9 +77,14 @@ export function Dictionary() {
   const filterByRadical = (value: string) => {
     setQuery('');
     setDomain('all');
-    setRadical(value);
+    setRadical(radicalKey(value));
     setOpenId(null);
     window.scrollTo({ top: 0 });
+  };
+
+  const toggleRadical = (key: string) => {
+    setRadical(radical === key ? null : key);
+    setRadicalsOpen(false);
   };
 
   const reset = () => {
@@ -103,7 +106,7 @@ export function Dictionary() {
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={(event) => event.key === 'Escape' && setQuery('')}
           placeholder="汉字, pinyin, italiano, English"
-          aria-label="Cerca per carattere, Pinyin o significato"
+          aria-label="Cerca per carattere, radicale, Pinyin o significato"
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
@@ -135,6 +138,24 @@ export function Dictionary() {
         </p>
       )}
 
+      {radicalHits.length > 0 && (
+        <ul className="radical-hits" aria-label="Radicali riconosciuti">
+          {radicalHits.map((family) => (
+            <li key={family.key}>
+              <span className="radical-glyph" lang="zh-CN">
+                {family.forms.join(' ')}
+              </span>
+              <span>
+                Radicale: <strong>{family.meaning}</strong>
+              </span>
+              <button type="button" onClick={() => filterByRadical(family.key)}>
+                {family.count === 1 ? 'Mostra la voce' : `Mostra le ${family.count} voci`}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
       <div className="filters" role="group" aria-label="Filtra per dominio">
         <button type="button" aria-pressed={domain === 'all'} onClick={() => setDomain('all')}>
           Tutti
@@ -154,6 +175,24 @@ export function Dictionary() {
         ))}
       </div>
 
+      {!query && (
+        <div className="radical-quick" role="group" aria-label="Radicali più comuni">
+          {quickRadicals.map((family) => (
+            <button
+              key={family.key}
+              type="button"
+              aria-pressed={radical === family.key}
+              onClick={() => toggleRadical(family.key)}
+            >
+              <span className="radical-glyph" lang="zh-CN">
+                {family.key}
+              </span>
+              <span className="radical-meaning">{family.meaning.split(' / ')[0]}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="radical-bar">
         <button
           type="button"
@@ -162,12 +201,13 @@ export function Dictionary() {
           aria-controls="radical-panel"
           onClick={() => setRadicalsOpen((open) => !open)}
         >
-          Filtra per radicale
+          Tutti i radicali ({radicals.length})
           <ChevronDown aria-hidden="true" />
         </button>
-        {radical !== null && (
+        {activeRadical && (
           <button type="button" className="radical-active" onClick={() => setRadical(null)}>
-            <span lang="zh-CN">{radical}</span>
+            <span lang="zh-CN">{activeRadical.forms.join(' ')}</span>
+            {activeRadical.meaning}
             <X aria-label="Rimuovi filtro radicale" />
           </button>
         )}
@@ -175,21 +215,18 @@ export function Dictionary() {
 
       {radicalsOpen && (
         <ul id="radical-panel" className="radicals">
-          {radicals.map(([key, info]) => (
-            <li key={key}>
+          {radicals.map((family) => (
+            <li key={family.key}>
               <button
                 type="button"
-                aria-pressed={radical === key}
-                onClick={() => {
-                  setRadical(radical === key ? null : key);
-                  setRadicalsOpen(false);
-                }}
+                aria-pressed={radical === family.key}
+                onClick={() => toggleRadical(family.key)}
               >
                 <span className="radical-glyph" lang="zh-CN">
-                  {key}
+                  {family.forms.join(' ')}
                 </span>
-                <span className="radical-meaning">{info.meaning}</span>
-                <span className="radical-count">{info.count}</span>
+                <span className="radical-meaning">{family.meaning}</span>
+                <span className="radical-count">{family.count}</span>
               </button>
             </li>
           ))}
@@ -200,7 +237,7 @@ export function Dictionary() {
         {results.length === 1 ? '1 voce' : `${results.length} voci`}
       </p>
 
-      {results.length === 0 ? (
+      {results.length === 0 && radicalHits.length > 0 ? null : results.length === 0 ? (
         <div className="empty">
           <p>
             Nessuna voce{query && <> per «{query}»</>} con questi filtri.

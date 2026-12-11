@@ -150,7 +150,7 @@ export function CriticalContrast({ speech, rate }: { speech: SpeechApi; rate: Sp
                   <button
                     type="button"
                     onClick={() => playSeries(row.cells.map((c) => c.hanzi))}
-                    className="flex items-center gap-1 rounded-md py-1 pr-1 text-left text-xs leading-tight text-muted hover:text-ink"
+                    className="flex min-h-8 items-center gap-1 rounded-md py-1 pr-1 text-left text-xs leading-tight text-muted hover:text-ink"
                     aria-label={`Ascolta la riga: ${row.labelIt}`}
                   >
                     <Play size={12} aria-hidden className="shrink-0" />
@@ -213,7 +213,7 @@ export function CriticalContrast({ speech, rate }: { speech: SpeechApi; rate: Sp
                   <button
                     type="button"
                     onClick={() => playSeries([c.pair[0].hanzi ?? '', c.pair[1].hanzi ?? ''])}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line px-2.5 py-1 text-xs font-bold text-ink hover:bg-accent-soft"
+                    className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full border border-line px-2.5 py-1text-xs font-bold text-ink hover:bg-accent-soft"
                   >
                     <Play size={12} aria-hidden /> Coppia
                   </button>

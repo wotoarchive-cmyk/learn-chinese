@@ -89,6 +89,27 @@ export interface SrsStoreState {
   lastActiveDate: string | null;
 }
 
+export const SRS_BACKUP_FORMAT = 'hanyu-lab-srs-backup' as const;
+
+export interface SrsBackupPayload {
+  format: typeof SRS_BACKUP_FORMAT;
+  version: 1;
+  exportedAt: string;
+  store: SrsStoreState;
+}
+
+export type SrsImportResult =
+  | {
+      ok: true;
+      store: SrsStoreState;
+      importedCardsCount: number;
+      exportedAt: string | null;
+    }
+  | {
+      ok: false;
+      error: string;
+    };
+
 export interface DailyQueueOptions {
   domain?: Domain | 'all';
   itemKind?: SrsItemKind | 'all';
@@ -635,6 +656,323 @@ function saveSrsStore(storageKey: string, store: SrsStoreState): void {
 }
 
 /* ------------------------------------------------------------------ */
+/* Esportazione e importazione JSON con validazione rigorosa           */
+/* ------------------------------------------------------------------ */
+
+const ISO_LOCAL_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isNonNegativeInt(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0;
+}
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function isValidDomain(value: unknown): value is Domain {
+  return value === 'core' || value === 'food' || value === 'business' || value === 'tech';
+}
+
+function validateImportedCard(raw: unknown): SrsCard | null {
+  if (!isPlainObject(raw)) return null;
+
+  const itemId = raw['itemId'];
+  const itemKind = raw['itemKind'];
+  const domain = raw['domain'];
+  const repetitions = raw['repetitions'];
+  const intervalDays = raw['intervalDays'];
+  const easeFactor = raw['easeFactor'];
+  const nextReviewAt = raw['nextReviewAt'];
+  const lastReviewedAt = raw['lastReviewedAt'];
+  const lapses = raw['lapses'];
+  const correctStreak = raw['correctStreak'];
+  const totalReviews = raw['totalReviews'];
+  const totalCorrect = raw['totalCorrect'];
+  const rawErrors = raw['errors'];
+  const recentResponseMs = raw['recentResponseMs'];
+
+  if (typeof itemId !== 'string' || itemId.trim().length === 0) return null;
+  if (itemKind !== 'lexical' && itemKind !== 'phoneme') return null;
+  if (!isValidDomain(domain)) return null;
+  if (
+    !isNonNegativeInt(repetitions) ||
+    !isNonNegativeInt(intervalDays) ||
+    !isNonNegativeInt(lapses) ||
+    !isNonNegativeInt(correctStreak) ||
+    !isNonNegativeInt(totalReviews) ||
+    !isNonNegativeInt(totalCorrect)
+  ) {
+    return null;
+  }
+  if (totalCorrect > totalReviews) return null;
+  if (!isFiniteNumber(easeFactor) || easeFactor <= 0) return null;
+  if (!isFiniteNumber(nextReviewAt) || nextReviewAt < 0) return null;
+  if (
+    lastReviewedAt !== null &&
+    lastReviewedAt !== undefined &&
+    (!isFiniteNumber(lastReviewedAt) || lastReviewedAt < 0)
+  ) {
+    return null;
+  }
+  if (
+    recentResponseMs !== null &&
+    recentResponseMs !== undefined &&
+    (!isFiniteNumber(recentResponseMs) || recentResponseMs < 0)
+  ) {
+    return null;
+  }
+
+  if (!isPlainObject(rawErrors)) return null;
+  const errTone = rawErrors['tone'];
+  const errCharacter = rawErrors['character'];
+  const errMeaning = rawErrors['meaning'];
+  const errPhoneme = rawErrors['phoneme'] ?? 0;
+  if (
+    !isNonNegativeInt(errTone) ||
+    !isNonNegativeInt(errCharacter) ||
+    !isNonNegativeInt(errMeaning) ||
+    !isNonNegativeInt(errPhoneme)
+  ) {
+    return null;
+  }
+
+  const clampedEase = Math.min(
+    MAX_EASE,
+    Math.max(MIN_EASE, Number(easeFactor.toFixed(2))),
+  );
+
+  return {
+    itemId: itemId.trim(),
+    itemKind,
+    domain,
+    repetitions,
+    intervalDays,
+    easeFactor: clampedEase,
+    nextReviewAt,
+    lastReviewedAt: lastReviewedAt ?? null,
+    lapses,
+    correctStreak,
+    totalReviews,
+    totalCorrect,
+    errors: {
+      tone: errTone,
+      character: errCharacter,
+      meaning: errMeaning,
+      phoneme: errPhoneme,
+    },
+    recentResponseMs: recentResponseMs ?? null,
+    mastery: computeMasteryLevel({
+      totalReviews,
+      totalCorrect,
+      intervalDays,
+      correctStreak,
+      lapses,
+    }),
+  };
+}
+
+export function buildSrsBackupFilename(now: number = Date.now()): string {
+  return `hanyu-lab-srs-backup-${getLocalDateKey(now)}.json`;
+}
+
+export function exportSrsBackup(
+  store: SrsStoreState,
+  now: number = Date.now(),
+): SrsBackupPayload {
+  return {
+    format: SRS_BACKUP_FORMAT,
+    version: 1,
+    exportedAt: new Date(now).toISOString(),
+    store,
+  };
+}
+
+export function serializeSrsBackup(
+  store: SrsStoreState,
+  now: number = Date.now(),
+): string {
+  return JSON.stringify(exportSrsBackup(store, now), null, 2);
+}
+
+/**
+ * Valida e converte un JSON di backup SRS in uno stato pronto per il salvataggio.
+ * Accetta sia il formato con busta (`SrsBackupPayload`) sia uno snapshot diretto
+ * di `SrsStoreState` (v1), rifiutando qualsiasi dato corrotto senza toccare lo stato attuale.
+ */
+export function parseSrsBackup(
+  rawJson: string,
+  fallbackDailyGoal: number = 15,
+  now: number = Date.now(),
+): SrsImportResult {
+  if (typeof rawJson !== 'string' || rawJson.trim().length === 0) {
+    return {
+      ok: false,
+      error: 'Il file selezionato è vuoto. I progressi attuali non sono stati modificati.',
+    };
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawJson);
+  } catch {
+    return {
+      ok: false,
+      error: 'Formato JSON non valido. Verifica di aver scelto un file di backup esportato da Hànyǔ Lab.',
+    };
+  }
+
+  if (!isPlainObject(parsed)) {
+    return {
+      ok: false,
+      error: 'Struttura del backup non riconosciuta: atteso un oggetto JSON.',
+    };
+  }
+
+  let storeCandidate: unknown = parsed;
+  let exportedAt: string | null = null;
+
+  if ('format' in parsed || 'store' in parsed) {
+    if (parsed['format'] !== SRS_BACKUP_FORMAT) {
+      return {
+        ok: false,
+        error: 'Questo file JSON non è un backup SRS di Hànyǔ Lab.',
+      };
+    }
+    if (parsed['version'] !== 1) {
+      return {
+        ok: false,
+        error: 'Versione del backup non supportata.',
+      };
+    }
+    if (typeof parsed['exportedAt'] === 'string') {
+      exportedAt = parsed['exportedAt'];
+    }
+    storeCandidate = parsed['store'];
+  }
+
+  if (!isPlainObject(storeCandidate)) {
+    return {
+      ok: false,
+      error: 'Contenuto del backup mancante o danneggiato.',
+    };
+  }
+
+  if (storeCandidate['version'] !== 1) {
+    return {
+      ok: false,
+      error: 'Versione dello storico SRS non supportata (attesa versione 1).',
+    };
+  }
+
+  const rawCards = storeCandidate['cards'];
+  if (!isPlainObject(rawCards)) {
+    return {
+      ok: false,
+      error: 'Elenco delle schede SRS mancante o non valido.',
+    };
+  }
+
+  const cards: Record<string, SrsCard> = {};
+  for (const [entryKey, rawCard] of Object.entries(rawCards)) {
+    const validated = validateImportedCard(rawCard);
+    if (!validated) {
+      return {
+        ok: false,
+        error: `Scheda SRS non valida nel backup ("${entryKey}"). Importazione annullata per proteggere i dati attuali.`,
+      };
+    }
+    const canonicalKey = srsCardKey(validated.itemKind, validated.itemId);
+    cards[canonicalKey] = validated;
+  }
+
+  const rawDailyGoal = storeCandidate['dailyGoal'];
+  let resolvedDailyGoal = fallbackDailyGoal;
+  if (rawDailyGoal !== undefined) {
+    if (!isNonNegativeInt(rawDailyGoal) || rawDailyGoal < 1) {
+      return {
+        ok: false,
+        error: 'Obiettivo giornaliero non valido nel file di backup.',
+      };
+    }
+    resolvedDailyGoal = rawDailyGoal;
+  }
+
+  const today = getLocalDateKey(now);
+  const rawReviewedDate = storeCandidate['reviewedTodayDate'];
+  if (
+    rawReviewedDate !== undefined &&
+    (typeof rawReviewedDate !== 'string' || !ISO_LOCAL_DATE_RE.test(rawReviewedDate))
+  ) {
+    return {
+      ok: false,
+      error: 'Data di ripasso giornaliero non valida nel file di backup.',
+    };
+  }
+
+  const rawReviewedKeys = storeCandidate['reviewedTodayKeys'];
+  if (
+    rawReviewedKeys !== undefined &&
+    (!Array.isArray(rawReviewedKeys) ||
+      !rawReviewedKeys.every((entry) => typeof entry === 'string'))
+  ) {
+    return {
+      ok: false,
+      error: 'Elenco dei ripassi giornalieri non valido nel file di backup.',
+    };
+  }
+
+  const rawLastActiveDate = storeCandidate['lastActiveDate'];
+  if (
+    rawLastActiveDate !== undefined &&
+    rawLastActiveDate !== null &&
+    (typeof rawLastActiveDate !== 'string' || !ISO_LOCAL_DATE_RE.test(rawLastActiveDate))
+  ) {
+    return {
+      ok: false,
+      error: 'Data di ultima attività non valida nel file di backup.',
+    };
+  }
+
+  const rawStreak = storeCandidate['streakDays'];
+  if (rawStreak !== undefined && !isNonNegativeInt(rawStreak)) {
+    return {
+      ok: false,
+      error: 'Contatore dei giorni consecutivi non valido nel file di backup.',
+    };
+  }
+
+  const savedDate = rawReviewedDate ?? today;
+  const isSameDay = savedDate === today;
+  const lastActiveDate = rawLastActiveDate ?? null;
+  const yesterday = getPreviousDateKey(today);
+  const streakDays =
+    rawStreak !== undefined && (lastActiveDate === today || lastActiveDate === yesterday)
+      ? rawStreak
+      : 0;
+
+  const validatedStore: SrsStoreState = {
+    version: 1,
+    cards,
+    dailyGoal: resolvedDailyGoal,
+    reviewedTodayDate: today,
+    reviewedTodayKeys: isSameDay && rawReviewedKeys ? [...new Set(rawReviewedKeys)] : [],
+    streakDays,
+    lastActiveDate,
+  };
+
+  return {
+    ok: true,
+    store: validatedStore,
+    importedCardsCount: Object.keys(cards).length,
+    exportedAt,
+  };
+}
+
+/* ------------------------------------------------------------------ */
 /* Hook React: useSRS                                                  */
 /* ------------------------------------------------------------------ */
 
@@ -818,6 +1156,23 @@ export function useSRS(options: UseSrsOptions = {}) {
     [store.cards],
   );
 
+  const exportProgress = useCallback((): string => {
+    return serializeSrsBackup(store);
+  }, [store]);
+
+  const importProgress = useCallback(
+    (rawJson: string): SrsImportResult => {
+      const result = parseSrsBackup(rawJson, dailyGoal);
+      if (!result.ok) {
+        return result;
+      }
+      saveSrsStore(storageKey, result.store);
+      setStore(result.store);
+      return result;
+    },
+    [dailyGoal, storageKey],
+  );
+
   const resetProgress = useCallback(() => {
     const fresh = createEmptyStore(dailyGoal);
     saveSrsStore(storageKey, fresh);
@@ -836,6 +1191,8 @@ export function useSRS(options: UseSrsOptions = {}) {
     getMastery,
     getDailyQueue,
     getWeakItems,
+    exportProgress,
+    importProgress,
     resetProgress,
   };
 }

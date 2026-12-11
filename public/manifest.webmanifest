@@ -1,13 +1,14 @@
 {
   "name": "Hànyǔ Lab — Cinese per italofoni",
   "short_name": "Hànyǔ Lab",
+  "description": "Dizionario cinese-italiano stile Jisho, laboratorio fonetico IPA e sandhi, esercizi attivi con ripetizione spaziata (SRS).",
   "lang": "it",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#eef2ef",
-  "theme_color": "#24705f",
+  "background_color": "#FAF8F5",
+  "theme_color": "#FAF8F5",
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
